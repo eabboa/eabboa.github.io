@@ -4,11 +4,9 @@ title: Enes Arda Baydaş
 Istanbul, Türkiye
 
 ## What I Build
-I take manual SOC workflows apart and rebuild them as asynchronous, AI-augmented
-pipelines — systems that do the collection and enrichment an analyst would
-otherwise do by hand, and hand back a verdict.
+I specialize in identity security, where Entra ID, access and detection meet. I also take manual SOC workflows apart and rebuild them as asynchronous, AI-augmented pipelines: systems that do the collection and enrichment an analyst would otherwise do by hand, and hand back a verdict. 
 
-*Second-year MIS student at Marmara University.*
+*Second-year MIS student at Marmara University. Spring 2027 Erasmus exchange at Fontys, Eindhoven.* 
 
 ## Proof of Work
 
