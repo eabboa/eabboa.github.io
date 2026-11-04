@@ -12,6 +12,10 @@ I specialize in identity security, where Entra ID, access and detection meet. I 
 ## Proof of Work
 
 ### ⚙️ Engineering & Automation
+* **[Entra ID Joiner-Mover-Leaver Lab](Entra%20ID%20Joiner-Mover-Leaver%20Lab.md):**
+  HR-driven user lifecycle automation in Entra ID with PowerShell and Microsoft Graph,
+  plus Conditional Access, PIM, entitlement management and access reviews. Every
+  control is backed by a screenshot and mapped to ISO 27001 and NIS2.
 * **[Sentinel-Native AI-Augmented Triage Agent](Sentinel%20Native%20AI-Augmented%20Triage%20Agent.md):**
   A triage workflow on LangGraph and the Azure REST APIs, running with no stored
   credentials and no infrastructure cost. Replaced blocking API calls with
