@@ -1,6 +1,6 @@
 ---
 title: Enes Arda Baydaş
-description: Identity security student. Entra ID, access and detection. SC-200, Security+.
+description: I build Entra ID identity automation and SOC detection pipelines. SC-200, Security+, and hands-on labs. Marmara MIS student in Istanbul. 
 ---
 
 Istanbul, Türkiye
