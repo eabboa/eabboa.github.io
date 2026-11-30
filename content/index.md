@@ -40,9 +40,9 @@ I specialize in identity security, where Entra ID, access and detection meet. I 
 ## Certifications
 * **Microsoft SC-200** — Security Operations Analyst
 * **[CompTIA Security+](https://www.credly.com/badges/81193545-fc7d-464f-98f3-d27dd681e688/linked_in_profile)** (810/900)
-* Ongoing practice: CyberDefenders, custom home labs
+* Ongoing practice: SC-300 and home labs about IAM
 
-## Technical Arsenal
+##  Technical Arsenal
 * **Frameworks:** MITRE ATT&CK®, MITRE D3FEND™, Unified Kill Chain
 * **Cloud & Automation:** Azure, Entra ID, LangGraph
 * **SIEM / EDR:** Microsoft Sentinel, Splunk (SPL), Elastic (ELK), Sysmon
