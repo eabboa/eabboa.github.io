@@ -1,6 +1,8 @@
 ---
 title: Enes Arda Baydaş
+description: Identity security student. Entra ID, access and detection. SC-200, Security+.
 ---
+
 Istanbul, Türkiye
 
 ## What I Build
