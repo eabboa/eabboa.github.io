@@ -41,9 +41,10 @@ I specialize in identity security, where Entra ID, access and detection meet. I 
   timeline reconstruction on live breach scenarios (Boogeyman, Follina).
 
 ## Certifications
-* **Microsoft SC-200** — Security Operations Analyst
+* **[Microsoft SC-200](https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/18E06B949C9473C9?sharingId=5E0D79BADBC8A7B9)** — Security Operations Analyst
+* **[Microsoft SC-300](https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/8F56F86C1E924BEE?sharingId=5E0D79BADBC8A7B9)** — Identity and Access Administrator
 * **[CompTIA Security+](https://www.credly.com/badges/81193545-fc7d-464f-98f3-d27dd681e688/linked_in_profile)** (810/900)
-* Ongoing practice: SC-300 and home labs about IAM
+* Ongoing practice: home labs about IAM
 
 ##  Technical Arsenal
 * **Frameworks:** MITRE ATT&CK®, MITRE D3FEND™, Unified Kill Chain
