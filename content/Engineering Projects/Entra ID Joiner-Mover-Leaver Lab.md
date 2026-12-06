@@ -16,13 +16,42 @@ All users are fake. The tenant domain, tenant ID, object IDs and personal emails
 
 ```mermaid
 flowchart LR
-    HR[HR CSV<br/>joiners / movers / leavers] --> V[Test-HrCsv.ps1<br/>validate input]
-    V --> J[Invoke-Joiner.ps1]
-    V --> M[Invoke-Mover.ps1]
-    V --> L[Invoke-Leaver.ps1]
-    J & M & L --> G[Microsoft Graph]
-    G --> E[(Entra ID<br/>users, groups, manager)]
-    J & M & L --> A[logs/jml-audit.jsonl<br/>one line per action]
+    subgraph IN["Input"]
+        HR["HR CSV<br/>joiners · movers · leavers"]
+        MAP["config/access-map.csv<br/>department → group"]
+    end
+
+    subgraph RUN["PowerShell 7 · app-only auth (certificate)"]
+        V["Test-HrCsv.ps1<br/>validate before any change"]
+        J["Invoke-Joiner.ps1<br/>create user · set manager · add groups"]
+        M["Invoke-Mover.ps1<br/>swap groups · update attributes"]
+        L["Invoke-Leaver.ps1<br/>disable · revoke sessions · remove groups"]
+    end
+
+    subgraph TEN["Microsoft Entra ID"]
+        G["Microsoft Graph API"]
+        E[("Users · groups · managers")]
+        DYN["Dynamic department groups<br/>→ group-based licensing"]
+    end
+
+    LOG[["logs/jml-audit.jsonl<br/>one line per action"]]
+
+    HR --> V
+    V -->|valid rows| J
+    V -->|valid rows| M
+    V -->|valid rows| L
+    MAP -.-> J
+    MAP -.-> M
+
+    J -->|-WhatIf first| G
+    M -->|-WhatIf first| G
+    L -->|-WhatIf first| G
+    G --> E
+    E --> DYN
+
+    J --> LOG
+    M --> LOG
+    L --> LOG
 ```
 
 | Module | Topic | What I built |
