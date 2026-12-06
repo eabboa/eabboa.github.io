@@ -1,16 +1,21 @@
 ---
 title: Enes Arda Baydaş
 socialImage: og-home.png
-description: I build Entra ID identity automation and SOC detection pipelines. SC-200, Security+, and hands-on labs. Marmara MIS student in Istanbul. 
+description: I build Microsoft security automation, from Entra ID identity lifecycle to AI-augmented SOC triage. SC-300, SC-200, Security+, TryHackMe top 1% globally. Marmara MIS student in Istanbul.
 ---
 
 Istanbul, Türkiye
 
 ## What I Build
 
-I specialize in identity security, where Entra ID, access and detection meet. I also take manual SOC workflows apart and rebuild them as asynchronous, AI-augmented pipelines: systems that do the collection and enrichment an analyst would otherwise do by hand, and hand back a verdict. 
+I work in cybersecurity on the Microsoft stack, with identity as my depth: the place where Entra ID, access and detection meet. I also take manual SOC workflows apart and rebuild them as asynchronous, AI-augmented pipelines: systems that do the collection and enrichment an analyst would otherwise do by hand, and hand back a verdict.
 
-*Second-year MIS student at Marmara University. Spring 2027 Erasmus exchange at Fontys, Eindhoven.* 
+Second-year MIS student at Marmara University. Spring 2027 Erasmus exchange at Fontys, Eindhoven.
+
+## Availability
+
+Open to remote part-time work now.
+Contact: enesardabaydas@gmail.com
 
 ## Proof of Work
 
@@ -18,15 +23,25 @@ I specialize in identity security, where Entra ID, access and detection meet. I 
 * **[Entra ID Joiner-Mover-Leaver Lab](Entra%20ID%20Joiner-Mover-Leaver%20Lab.md):**
   HR-driven user lifecycle automation in Entra ID with PowerShell and Microsoft Graph,
   plus Conditional Access, PIM, entitlement management and access reviews. Every
-  control is backed by a screenshot and mapped to ISO 27001 and NIS2.
+  control is backed by a screenshot and documented against ISO 27001 controls.
 * **[Sentinel-Native AI-Augmented Triage Agent](Sentinel%20Native%20AI-Augmented%20Triage%20Agent.md):**
   A triage workflow on LangGraph and the Azure REST APIs, running with no stored
-  credentials and no infrastructure cost. Replaced blocking API calls with
-  `asyncio`, so CTI enrichment and incident polling run concurrently.
+  credentials and no infrastructure cost. Enriches incidents with VirusTotal and
+  AbuseIPDB, retrieves context through ChromaDB RAG, maps findings to MITRE ATT&CK,
+  and holds a human-in-the-loop approval gate before anything is acted on. Replaced
+  blocking API calls with `asyncio`, so CTI enrichment and incident polling run
+  concurrently.
 * **[Autonomous Tier 1 Phishing Triage Pipeline](Autonomous%20Tier%201%20Phishing%20Triage%20Pipeline.md):**
-  A two-process SOC automation system pairing a LangGraph ReAct agent with a
-  FastMCP tool server. Handles email ingestion and live threat intelligence
-  lookups, then routes verdicts into Splunk.
+  A design for a two-process SOC automation system pairing a LangGraph ReAct agent
+  with a FastMCP tool server. Design target: handle email ingestion and live threat
+  intelligence lookups, then route verdicts into Splunk.
+
+## Certifications
+
+* [Microsoft SC-200](https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/18E06B949C9473C9?sharingId=5E0D79BADBC8A7B9) — Security Operations Analyst
+* [Microsoft SC-300](https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/8F56F86C1E924BEE?sharingId=5E0D79BADBC8A7B9) — Identity and Access Administrator
+* [CompTIA Security+](https://www.credly.com/badges/81193545-fc7d-464f-98f3-d27dd681e688/linked_in_profile) (810/900)
+* TryHackMe — SOC Level 1 completed, top 1% globally
 
 ### 🔬 Lab Research & Write-ups
 * **[Malware Analysis](Malware-Analysis):** Static and dynamic triage of
@@ -40,14 +55,15 @@ I specialize in identity security, where Entra ID, access and detection meet. I 
 * **[Incident Response](Incident-Response):** Playbook containment and forensic
   timeline reconstruction on live breach scenarios (Boogeyman, Follina).
 
-## Certifications
-* **[Microsoft SC-200](https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/18E06B949C9473C9?sharingId=5E0D79BADBC8A7B9)** — Security Operations Analyst
-* **[Microsoft SC-300](https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/8F56F86C1E924BEE?sharingId=5E0D79BADBC8A7B9)** — Identity and Access Administrator
-* **[CompTIA Security+](https://www.credly.com/badges/81193545-fc7d-464f-98f3-d27dd681e688/linked_in_profile)** (810/900)
-* Ongoing practice: home labs about IAM
+## Languages
 
-##  Technical Arsenal
+* English
+* Turkish (native)
+
+## Technical Arsenal
+
 * **Frameworks:** MITRE ATT&CK®, MITRE D3FEND™, Unified Kill Chain
-* **Cloud & Automation:** Azure, Entra ID, LangGraph
-* **SIEM / EDR:** Microsoft Sentinel, Splunk (SPL), Elastic (ELK), Sysmon
+* **Cloud & Identity Automation:** Azure, Entra ID, Conditional Access, PIM, PowerShell, Microsoft Graph
+* **SIEM / EDR:** Microsoft Sentinel, Microsoft Defender XDR, Splunk (SPL), Elastic (ELK), Sysmon
+* **AI-Assisted Development:** LangGraph, Python, FastMCP, asyncio
 * **Network Analysis:** Wireshark, Snort, Zeek, Brim
