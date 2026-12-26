@@ -5,7 +5,7 @@ export default (() => {
   const LatestPost: QuartzComponent = ({ allFiles, fileData }: QuartzComponentProps) => {
     // Filter out the homepage and files without dates, then sort descending
     const posts = allFiles
-      .filter((f) => f.slug !== "index" && f.dates?.published)
+      .filter((f) => f.slug !== "index" && f.dates?.published && f.frontmatter?.lang !== "tr")
       .sort((a, b) => (b.dates?.published?.getTime() || 0) - (a.dates?.published?.getTime() || 0))
 
     const latest = posts[0]

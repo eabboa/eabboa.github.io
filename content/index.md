@@ -35,6 +35,9 @@ Contact: enesardabaydas@gmail.com
   A design for a two-process SOC automation system pairing a LangGraph ReAct agent
   with a FastMCP tool server. Design target: handle email ingestion and live threat
   intelligence lookups, then route verdicts into Splunk.
+* **[GSB WiFi Repair Script (Turkish)](GSB%20WiFi%20Giris%20Sayfasi%20Acilmiyor.md):**
+  A Windows tool for students whose dorm Wi-Fi login page won't open. It finds the layer
+  where the connection breaks, tries the fixes in order and can undo most of them.
 
 ## Certifications
 
