@@ -11,7 +11,6 @@ attack:
   - T1197
   - T1105
   - T1071.001
-screenshot: attachments/siem-hunting/kibana-user-agent-field-99-6-mozilla-5-0.webp
 ---
 
 ## Executive Summary

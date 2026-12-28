@@ -10,7 +10,6 @@ tools:
 attack:
   - T1557
   - T1040
-screenshot: attachments/network-forensics/wireshark-tls-client-hello-packets-for-corp-login-acme.webp
 ---
 
 ## 1. Executive Brief

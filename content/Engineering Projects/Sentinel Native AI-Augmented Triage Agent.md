@@ -11,6 +11,7 @@ tools:
   - Python
   - VirusTotal
   - AbuseIPDB
+art: gate
 repo: https://github.com/eabboa/sentinel-triage-agent
 order: 2
 ---

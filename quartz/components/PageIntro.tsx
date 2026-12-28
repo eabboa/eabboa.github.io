@@ -1,7 +1,11 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
+import { unescapeHTML } from "../util/escape"
 import readingTime from "reading-time"
 import { FullSlug, resolveRelative } from "../util/path"
-import { areaOf, isoDay, list, published, techniquesOf, text } from "../util/records"
+import { areaOf, isoDay, list, published, roadMap, text } from "../util/records"
+import { lightOf } from "../util/trails"
+import { Hills, TrailBand } from "./Scenery"
+import { ProjectArt } from "./ProjectArt"
 // @ts-ignore
 import script from "./scripts/zoom.inline"
 
@@ -28,20 +32,30 @@ const words = {
   },
 }
 
-// Coloured header of every page except the home page: title, short description and the facts
+// Header of every page except the home page: a night sky with the title,
+// and under it the trail of the investigation or the picture of the project
 export default (() => {
   const PageIntro: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
     const slug = fileData.slug! as FullSlug
     const title = fileData.frontmatter?.title
+    const area = areaOf(slug)
+    const sky = { "--light-trail": `rgb(${lightOf(area).join(" ")})` }
     if (slug.endsWith("index") || slug.startsWith("tags/")) {
-      return <h1>{title}</h1>
+      return (
+        <div class="intro intro-list" style={sky}>
+          <Hills seed={slug} />
+          <div class="intro-words">
+            <h1>{title}</h1>
+            <p class="intro-text">{unescapeHTML(fileData.text ?? "")}</p>
+          </div>
+        </div>
+      )
     }
 
     const turkish = fileData.frontmatter?.lang === "tr"
     const t = turkish ? words.tr : words.en
-    const area = areaOf(slug)
     const folder = allFiles.find((f) => f.slug === `${area}/index`)
-    const techniques = techniquesOf(fileData)
+    const trail = roadMap(allFiles).trails.find((x) => x.slug === slug)
     const tools = turkish ? [] : list(fileData, "tools")
     const source = turkish ? undefined : text(fileData, "source")
     const repo = text(fileData, "repo")
@@ -50,13 +64,24 @@ export default (() => {
 
     return (
       <>
-        {folder && (
-          <p class="intro-area">
-            <a href={resolveRelative(slug, folder.slug!)}>{folder.frontmatter?.title}</a>
-          </p>
-        )}
-        <h1>{title}</h1>
-        <p class="intro-text">{fileData.frontmatter?.description}</p>
+        <div class="intro" style={sky}>
+          <div class="intro-words">
+            {folder && (
+              <p class="intro-area">
+                <a href={resolveRelative(slug, folder.slug!)}>{folder.frontmatter?.title}</a>
+              </p>
+            )}
+            <h1>{title}</h1>
+            <p class="intro-text">{fileData.frontmatter?.description}</p>
+          </div>
+          {trail ? (
+            <TrailBand area={area} hits={trail.hits} />
+          ) : (
+            <div class="art-band">
+              <ProjectArt file={fileData} />
+            </div>
+          )}
+        </div>
         <dl class="facts">
           <div>
             <dt>{t.published}</dt>
@@ -93,21 +118,6 @@ export default (() => {
               <dt>{t.code}</dt>
               <dd>
                 <a href={repo}>{t.onGitHub}</a>
-              </dd>
-            </div>
-          )}
-          {techniques.length > 0 && (
-            <div class="facts-wide">
-              <dt>ATT&CK</dt>
-              <dd>
-                <ul>
-                  {techniques.map((technique) => (
-                    <li>
-                      <a href={`/?filter=${technique.id}#work`}>{technique.name}</a>{" "}
-                      <span class="technique-id">{technique.id}</span>
-                    </li>
-                  ))}
-                </ul>
               </dd>
             </div>
           )}

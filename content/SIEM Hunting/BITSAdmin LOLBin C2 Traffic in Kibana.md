@@ -12,7 +12,6 @@ attack:
   - T1197
   - T1105
   - T1071.001
-screenshot: attachments/siem-hunting/kibana-showing-two-requests-to-pastebin-com.webp
 ---
 
 ## Executive Summary

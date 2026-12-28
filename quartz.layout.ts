@@ -24,7 +24,7 @@ const isHome = (page: { fileData: { slug?: string } }) => page.fileData.slug ===
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({ component: Component.HomeHero(), condition: isHome }),
-    Component.ConditionalRender({ component: Component.WorkList(), condition: isHome }),
+    Component.ConditionalRender({ component: Component.HomeWork(), condition: isHome }),
     Component.ConditionalRender({
       component: Component.PageIntro(),
       condition: (page) => !isHome(page),

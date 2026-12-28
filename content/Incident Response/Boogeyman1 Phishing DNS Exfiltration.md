@@ -15,7 +15,6 @@ attack:
   - T1082
   - T1005
   - T1048.003
-screenshot: attachments/incident-response/powershell-event-id-4104-script-block-logs-parsed-with.webp
 ---
 
 ## Executive Summary

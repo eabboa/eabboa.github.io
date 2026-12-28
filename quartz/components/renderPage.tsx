@@ -265,7 +265,7 @@ export function renderPage(
           ))}
           <main id="content">
             {beforeBody.length > 0 && (
-              <div class={isHome ? "home" : "intro popover-hint"}>
+              <div class={isHome ? "home" : "page-intro popover-hint"}>
                 {beforeBody.map((BodyComponent) => (
                   <BodyComponent {...componentData} />
                 ))}

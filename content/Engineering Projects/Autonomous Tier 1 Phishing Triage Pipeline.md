@@ -11,8 +11,8 @@ tools:
   - Python
   - VirusTotal
   - Splunk
+art: sort
 repo: https://github.com/eabboa/phishing-triage
-screenshot: attachments/engineering-projects/splunk-dashboard-with-threat-distribution-and-recent-phishing-triage.webp
 order: 3
 ---
 

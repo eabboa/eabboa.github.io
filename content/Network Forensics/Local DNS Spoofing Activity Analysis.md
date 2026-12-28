@@ -9,7 +9,6 @@ tools:
   - Wireshark
 attack:
   - T1557
-screenshot: attachments/network-forensics/wireshark-dns-queries-and-responses-for-corp-login-acme.webp
 ---
 
 ## 1. Executive Brief

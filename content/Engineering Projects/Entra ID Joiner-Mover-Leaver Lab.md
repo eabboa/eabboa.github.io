@@ -9,8 +9,8 @@ tools:
   - Entra ID
   - PowerShell
   - Microsoft Graph
+art: lifecycle
 repo: https://github.com/eabboa/entra-jml-lab
-screenshot: attachments/entra-jml-lab/m6-conditional-access-policies.webp
 order: 1
 ---
 

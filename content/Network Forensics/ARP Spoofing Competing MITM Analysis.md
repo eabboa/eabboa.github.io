@@ -9,7 +9,6 @@ tools:
   - Wireshark
 attack:
   - T1557.002
-screenshot: attachments/network-forensics/wireshark-showing-two-mac-addresses-claiming-gateway-192-168.webp
 ---
 
 ## Key Takeaways

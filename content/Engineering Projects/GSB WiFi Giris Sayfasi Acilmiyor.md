@@ -12,8 +12,8 @@ aliases:
 short: "Dorm Wi-Fi repair script (in Turkish)"
 source: "Own laptop"
 summary: "A Windows tool for students whose dorm Wi-Fi login page won't open. It finds the layer where the connection breaks, tries the fixes in order and can undo most of them."
+art: repair
 repo: https://github.com/eabboa/gsb-wifi-onar
-screenshot: attachments/gsb-wifi/gsb-wifi-gateway-incomplete.png
 order: 4
 ---
 

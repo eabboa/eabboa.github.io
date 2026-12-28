@@ -56,14 +56,23 @@ export function byDateAndAlphabeticalFolderFirst(cfg: GlobalConfiguration): Sort
 type Props = {
   limit?: number
   sort?: SortFn
+  /** every page of the site, when `allFiles` holds only a part */
+  everything?: QuartzPluginData[]
 } & QuartzComponentProps
 
-export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort }: Props) => {
+export const PageList: QuartzComponent = ({
+  cfg,
+  fileData,
+  allFiles,
+  limit,
+  sort,
+  everything = allFiles,
+}: Props) => {
   const sorter = sort ?? byDateAndAlphabeticalFolderFirst(cfg)
   let list = allFiles.sort(sorter)
   if (limit) {
     list = list.slice(0, limit)
   }
 
-  return <RecordRows files={list} from={fileData.slug!} />
+  return <RecordRows files={list} from={fileData.slug!} allFiles={everything} />
 }

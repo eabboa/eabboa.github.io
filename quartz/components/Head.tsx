@@ -108,7 +108,7 @@ export default (() => {
         <link rel="icon" href={joinSegments(baseDir, "static/icon.svg")} type="image/svg+xml" />
         <link rel="icon" href={iconPath} type="image/png" sizes="180x180" />
         <link rel="apple-touch-icon" href={iconPath} />
-        <meta name="theme-color" content={cfg.theme.colors.lightMode.light} />
+        <meta name="theme-color" content={cfg.theme.colors.darkMode.light} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
         {isListingOnly ? (

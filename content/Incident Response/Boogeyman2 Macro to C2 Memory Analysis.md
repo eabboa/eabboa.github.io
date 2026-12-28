@@ -15,7 +15,6 @@ attack:
   - T1027
   - T1053.005
   - T1071.001
-screenshot: attachments/incident-response/javascript-dropper-that-downloads-update-exe-and-saves-it.webp
 ---
 
 ## Executive Summary

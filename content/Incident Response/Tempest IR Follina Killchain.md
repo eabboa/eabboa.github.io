@@ -18,7 +18,6 @@ attack:
   - T1134.001
   - T1136.001
   - T1543.003
-screenshot: attachments/incident-response/brim-query-listing-http-c2-requests-to-resolvecyber-xyz.webp
 ---
 
 ## Executive Summary

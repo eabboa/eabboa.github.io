@@ -19,7 +19,7 @@ export default (() => {
     return (
       <nav class="related-posts" aria-label="Related write-ups">
         <h2>Read next</h2>
-        <RecordRows files={related} from={slug} />
+        <RecordRows files={related} from={slug} allFiles={allFiles} />
       </nav>
     )
   }

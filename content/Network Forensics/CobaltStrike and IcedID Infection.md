@@ -12,7 +12,6 @@ attack:
   - T1204.002
   - T1105
   - T1071.001
-screenshot: attachments/network-forensics/brim-suricata-alert-counts-by-destination-ip-address.webp
 ---
 
 ## Executive Summary

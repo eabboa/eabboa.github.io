@@ -25,7 +25,7 @@ import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import TopBar from "./TopBar"
 import HomeHero from "./HomeHero"
-import WorkList from "./WorkList"
+import HomeWork from "./HomeWork"
 import PageIntro from "./PageIntro"
 import RelatedPosts from "./RelatedPosts"
 
@@ -57,7 +57,7 @@ export {
   ConditionalRender,
   TopBar,
   HomeHero,
-  WorkList,
+  HomeWork,
   PageIntro,
   RelatedPosts,
 }

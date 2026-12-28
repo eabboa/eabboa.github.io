@@ -16,7 +16,6 @@ attack:
   - T1552.001
   - T1543.003
   - T1491
-screenshot: attachments/detection-engineering/sysmon-event-id-13-in-event-viewer-showing-a.webp
 ---
 
 ## Summary

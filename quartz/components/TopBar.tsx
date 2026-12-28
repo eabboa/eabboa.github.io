@@ -11,21 +11,21 @@ export default (() => {
   const TopBar: QuartzComponent = (props: QuartzComponentProps) => {
     const { cfg, fileData } = props
     const slug = fileData.slug! as FullSlug
-    const root = slug === "404" ? "" : pathToRoot(slug)
-    const home = slug === "404" ? "/" : root
+    const home = slug === "404" ? "/" : pathToRoot(slug)
+    const isReading = slug !== "404" && !slug.endsWith("index") && !slug.startsWith("tags/")
     return (
       <header class="topbar">
         <a class="brand" href={home} aria-current={slug === "index" ? "page" : undefined}>
           {cfg.pageTitle}
         </a>
         <nav aria-label="Main">
-          <a href={joinSegments(home, "Engineering-Projects/")}>Projects</a>
-          <a href={joinSegments(home, "#work")}>Investigations</a>
+          <a href={joinSegments(home, "#investigations")}>Investigations</a>
+          <a href={joinSegments(home, "#projects")}>Projects</a>
           <a href={joinSegments(home, "#about")}>About</a>
           <a href="#contact">Contact</a>
         </nav>
         <Search {...props} />
-        <Darkmode {...props} />
+        {isReading && <Darkmode {...props} />}
       </header>
     )
   }
