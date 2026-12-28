@@ -1,8 +1,6 @@
 import { QuartzPluginData } from "../plugins/vfile"
 import attack from "./attack.json"
-import { Hit, Trail } from "./trails"
 
-export type { Trail }
 export type Technique = { id: string; name: string; tactics: number[]; url: string }
 
 export const tactics: string[] = attack.tactics
@@ -11,7 +9,7 @@ const catalog = attack.techniques as unknown as Record<string, [string, number[]
 
 export const PROJECTS = "Engineering-Projects"
 
-/** First part of the address, e.g. "Network-Forensics". Picks the row colour and the label. */
+/** First part of the address, e.g. "Network-Forensics". Picks the label and the filter. */
 export function areaOf(slug: string): string {
   return slug.split("/")[0]
 }
@@ -45,12 +43,33 @@ export function techniquesOf(file: QuartzPluginData): Technique[] {
     }))
 }
 
+/** Frontmatter lines written as "Label | text" */
+export function pairs(file: QuartzPluginData, key: string): [string, string][] {
+  const value = file.frontmatter?.[key]
+  if (!Array.isArray(value)) return []
+  return value.map((line) => {
+    const [label, ...rest] = String(line).split("|")
+    return [label.trim(), rest.join("|").trim()]
+  })
+}
+
 export function shortTitle(file: QuartzPluginData): string {
   return text(file, "short") ?? file.frontmatter?.title ?? ""
 }
 
 export function published(file: QuartzPluginData): Date | undefined {
   return file.dates?.published ?? file.dates?.created
+}
+
+export function readableDay(date: Date | undefined, lang = "en-GB"): string {
+  return date
+    ? date.toLocaleDateString(lang, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : ""
 }
 
 export function isoDay(date: Date | undefined): string {
@@ -74,47 +93,4 @@ export function projectsIn(allFiles: QuartzPluginData[]): QuartzPluginData[] {
 
 export function investigationsIn(allFiles: QuartzPluginData[]): QuartzPluginData[] {
   return recordsIn(allFiles).filter((f) => areaOf(f.slug!) !== PROJECTS)
-}
-
-export type RoadMap = { columns: string[]; trails: Trail[] }
-
-/**
- * Lays the investigations out as trails: one column per ATT&CK tactic they reach,
- * one fixed point per technique. A technique with several tactics sits at its first one.
- */
-export function roadMap(allFiles: QuartzPluginData[]): RoadMap {
-  const files = investigationsIn(allFiles)
-  const used = new Map<string, Technique>()
-  files.forEach((f) => techniquesOf(f).forEach((t) => used.set(t.id, t)))
-  const inColumn = tactics
-    .map((name, i) => ({
-      name,
-      techniques: [...used.values()]
-        .filter((t) => t.tactics[0] === i)
-        .map((t) => t.id)
-        .sort(),
-    }))
-    .filter((c) => c.techniques.length > 0)
-
-  const points = new Map<string, Hit>()
-  inColumn.forEach(({ techniques }, c) => {
-    const n = techniques.length
-    techniques.forEach((id, k) => {
-      // points of one column stand side by side and jump up and down, so no trail runs vertically
-      const lean = n > 1 ? (k / (n - 1) - 0.5) * 0.66 : 0
-      const row = n > 2 ? (k % 2 ? n - Math.ceil(k / 2) : k / 2) : (k + c) % 2
-      const v = n > 1 ? 0.08 + (0.84 * row) / (n - 1) : c % 2 ? 0.3 : 0.7
-      points.set(id, { id, name: used.get(id)!.name, u: (c + 0.5 + lean) / inColumn.length, v })
-    })
-  })
-  return {
-    columns: inColumn.map((c) => c.name),
-    trails: files.map((f) => ({
-      slug: f.slug!,
-      area: areaOf(f.slug!),
-      hits: techniquesOf(f)
-        .map((t) => points.get(t.id)!)
-        .sort((a, b) => a.u - b.u),
-    })),
-  }
 }

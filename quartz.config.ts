@@ -2,6 +2,18 @@ import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 import { shareCard } from "./quartz/util/shareCard"
 
+const colors = {
+  light: "#131315",
+  lightgray: "#2a2a2e",
+  gray: "#a19f9a",
+  darkgray: "#cfcdc8",
+  dark: "#f1efea",
+  secondary: "#f0b64a",
+  tertiary: "#ffd384",
+  highlight: "#1d1d20",
+  textHighlight: "#b3862f88",
+}
+
 /**
  * Quartz 4 Configuration
  *
@@ -12,7 +24,7 @@ const config: QuartzConfig = {
     pageTitle: "Enes Arda Baydaş",
     pageTitleSuffix: "",
     enableSPA: true,
-    enablePopovers: true,
+    enablePopovers: false,
     analytics: {
       provider: "plausible",
     },
@@ -25,34 +37,12 @@ const config: QuartzConfig = {
       fontOrigin: "local",
       cdnCaching: false,
       typography: {
-        header: "Mona Sans",
-        body: "Mona Sans",
+        header: "DM Sans",
+        body: "DM Sans",
         code: "JetBrains Mono",
       },
-      colors: {
-        lightMode: {
-          light: "#f6f7f6",
-          lightgray: "#d9dfe1",
-          gray: "#586673",
-          darkgray: "#2f3d49",
-          dark: "#0b1622",
-          secondary: "#8f4410",
-          tertiary: "#64300b",
-          highlight: "#e9edee",
-          textHighlight: "#ffd99a88",
-        },
-        darkMode: {
-          light: "#060b13",
-          lightgray: "#1c2836",
-          gray: "#8c9db1",
-          darkgray: "#c2ced9",
-          dark: "#eef4f8",
-          secondary: "#ffc46b",
-          tertiary: "#ffdca6",
-          highlight: "#101a27",
-          textHighlight: "#b3862f88",
-        },
-      },
+      // the site is dark only, so both modes share one set of colours
+      colors: { lightMode: colors, darkMode: colors },
     },
   },
   plugins: {
@@ -63,7 +53,7 @@ const config: QuartzConfig = {
       }),
       Plugin.SyntaxHighlighting({
         theme: {
-          light: "github-light-high-contrast",
+          light: "github-dark-high-contrast",
           dark: "github-dark-high-contrast",
         },
         keepBackground: false,

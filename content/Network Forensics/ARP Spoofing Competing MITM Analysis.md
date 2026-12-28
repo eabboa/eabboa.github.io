@@ -9,6 +9,10 @@ tools:
   - Wireshark
 attack:
   - T1557.002
+answer:
+  - 'What happened | A device told the whole network that it was the gateway, so the traffic would pass through it.'
+  - 'How I found it | Filtered ARP replies in Wireshark and checked who claimed the gateway address.'
+result: 'Two different devices were claiming 192.168.10.1 at the same time.'
 ---
 
 ## Key Takeaways

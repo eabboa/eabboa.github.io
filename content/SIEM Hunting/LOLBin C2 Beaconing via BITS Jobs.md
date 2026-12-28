@@ -11,6 +11,10 @@ attack:
   - T1197
   - T1105
   - T1071.001
+answer:
+  - 'What happened | An IDS alert pointed to strange web traffic from an HR computer.'
+  - 'How I found it | Counted the User-Agents in Kibana. 99.6% were normal browsers.'
+result: 'The other 0.4% was two requests from bitsadmin to Pastebin.'
 ---
 
 ## Executive Summary

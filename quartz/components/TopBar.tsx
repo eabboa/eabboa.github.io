@@ -1,37 +1,40 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { concatenateResources } from "../util/resources"
 import { FullSlug, joinSegments, pathToRoot } from "../util/path"
+import { PROJECTS, areaOf } from "../util/records"
 import SearchConstructor from "./Search"
-import DarkmodeConstructor from "./Darkmode"
 
+// Tabs in the corner of the panel
 export default (() => {
   const Search = SearchConstructor()
-  const Darkmode = DarkmodeConstructor()
 
   const TopBar: QuartzComponent = (props: QuartzComponentProps) => {
-    const { cfg, fileData } = props
-    const slug = fileData.slug! as FullSlug
+    const slug = props.fileData.slug! as FullSlug
     const home = slug === "404" ? "/" : pathToRoot(slug)
-    const isReading = slug !== "404" && !slug.endsWith("index") && !slug.startsWith("tags/")
+    const isInside = slug !== "index" && slug !== "404" && !slug.startsWith("tags/")
+    const inProjects = isInside && areaOf(slug) === PROJECTS
+    const current = (on: boolean) => (on ? "true" : undefined)
     return (
-      <header class="topbar">
-        <a class="brand" href={home} aria-current={slug === "index" ? "page" : undefined}>
-          {cfg.pageTitle}
-        </a>
+      <div class="tabs" lang="en">
         <nav aria-label="Main">
-          <a href={joinSegments(home, "#investigations")}>Investigations</a>
-          <a href={joinSegments(home, "#projects")}>Projects</a>
+          <a href={joinSegments(home, "#projects")} aria-current={current(inProjects)}>
+            Projects
+          </a>
+          <a href={joinSegments(home, "#certificates")}>Certificates</a>
+          <a
+            href={joinSegments(home, "#write-ups")}
+            aria-current={current(isInside && !inProjects)}
+          >
+            Write-ups
+          </a>
           <a href={joinSegments(home, "#about")}>About</a>
-          <a href="#contact">Contact</a>
         </nav>
         <Search {...props} />
-        {isReading && <Darkmode {...props} />}
-      </header>
+      </div>
     )
   }
 
-  TopBar.css = concatenateResources(Search.css, Darkmode.css)
-  TopBar.beforeDOMLoaded = concatenateResources(Search.beforeDOMLoaded, Darkmode.beforeDOMLoaded)
-  TopBar.afterDOMLoaded = concatenateResources(Search.afterDOMLoaded, Darkmode.afterDOMLoaded)
+  TopBar.css = Search.css
+  TopBar.beforeDOMLoaded = Search.beforeDOMLoaded
+  TopBar.afterDOMLoaded = Search.afterDOMLoaded
   return TopBar
 }) satisfies QuartzComponentConstructor

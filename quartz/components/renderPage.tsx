@@ -253,35 +253,40 @@ export function renderPage(
   const direction = i18n(cfg.locale).direction ?? "ltr"
   const isHome = slug === "index"
   const doc = (
-    <html lang={lang} dir={direction}>
+    <html lang={lang} dir={direction} saved-theme="dark">
       <Head {...componentData} />
       <body data-slug={slug} data-area={slug.split("/")[0]}>
         <div id="quartz-root" class="page">
           <a class="skip" href="#content">
             Skip to content
           </a>
-          {header.map((HeaderComponent) => (
-            <HeaderComponent {...componentData} />
+          {header.slice(0, 1).map((ProfileCard) => (
+            <ProfileCard {...componentData} />
           ))}
-          <main id="content">
-            {beforeBody.length > 0 && (
-              <div class={isHome ? "home" : "page-intro popover-hint"}>
-                {beforeBody.map((BodyComponent) => (
-                  <BodyComponent {...componentData} />
-                ))}
-              </div>
-            )}
-            <Body {...componentData}>
-              <div class="center">
-                <Content {...componentData} />
-                {afterBody.map((BodyComponent) => (
-                  <BodyComponent {...componentData} />
-                ))}
-              </div>
-              {RightComponent}
-            </Body>
-          </main>
-          <Footer {...componentData} />
+          <div class="panel">
+            {header.slice(1).map((HeaderComponent) => (
+              <HeaderComponent {...componentData} />
+            ))}
+            <main id="content">
+              {beforeBody.length > 0 && (
+                <div class={isHome ? "home" : "page-intro popover-hint"}>
+                  {beforeBody.map((BodyComponent) => (
+                    <BodyComponent {...componentData} />
+                  ))}
+                </div>
+              )}
+              <Body {...componentData}>
+                <div class="center">
+                  <Content {...componentData} />
+                  {afterBody.map((BodyComponent) => (
+                    <BodyComponent {...componentData} />
+                  ))}
+                </div>
+                {RightComponent}
+              </Body>
+            </main>
+            <Footer {...componentData} />
+          </div>
         </div>
       </body>
       {pageResources.js

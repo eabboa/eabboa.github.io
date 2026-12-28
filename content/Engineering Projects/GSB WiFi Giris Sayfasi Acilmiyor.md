@@ -11,10 +11,14 @@ aliases:
   - gsb-wifi
 short: "Dorm Wi-Fi repair script (in Turkish)"
 source: "Own laptop"
-summary: "A Windows tool for students whose dorm Wi-Fi login page won't open. It finds the layer where the connection breaks, tries the fixes in order and can undo most of them."
-art: repair
 repo: https://github.com/eabboa/gsb-wifi-onar
 order: 4
+answer:
+  - 'Ne yapıyor | Bağlantının nerede koptuğunu buluyor, çözümleri sırayla deniyor ve sorun düzelince duruyor.'
+  - 'Neden oluyordu | Laptop gateway''in adresini soruyordu ama gateway cevap vermiyordu.'
+result: 'Benim laptopumda sorunu rastgele donanım adresini açmak çözdü.'
+summary: 'For students whose dorm Wi-Fi login page won''t open. It finds where the connection breaks and repairs it.'
+cover: attachments/covers/gsb-wifi.webp
 ---
 
 Laptopunuz GSBWIFI ağına bağlanıyor ama `wifi.gsb.gov.tr` açılmıyorsa sorun çoğu zaman şifrenizde değildir. Laptop giriş sayfasına ulaşamıyordur. Aynı sorunu kendi laptopumda yaşadım, nedenini buldum ve çözümü ücretsiz bir script'e koydum.

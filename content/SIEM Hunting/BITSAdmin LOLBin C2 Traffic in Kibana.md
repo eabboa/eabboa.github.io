@@ -12,6 +12,10 @@ attack:
   - T1197
   - T1105
   - T1071.001
+answer:
+  - 'What happened | A computer in HR downloaded a file from Pastebin with bitsadmin, a tool that is already in Windows.'
+  - 'How I found it | Filtered out the trusted domains in Kibana, then looked at the User-Agent field.'
+result: 'A Sigma rule that catches bitsadmin when it goes to an unknown domain.'
 ---
 
 ## Executive Summary

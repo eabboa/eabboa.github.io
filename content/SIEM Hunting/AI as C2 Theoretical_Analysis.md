@@ -12,6 +12,10 @@ attack:
   - T1059
   - T1071.001
   - T1567
+answer:
+  - 'The idea | Hidden instructions on a web page make an AI assistant carry commands to malware, and stolen data back out.'
+  - 'Why it matters | The traffic goes to trusted AI domains, so blocking bad IP addresses does not help.'
+result: 'Watch for a browser or AI app that starts PowerShell. This is a threat model, not a real incident.'
 ---
 
 ## 1. Executive Brief

@@ -18,6 +18,10 @@ attack:
   - T1134.001
   - T1136.001
   - T1543.003
+answer:
+  - 'What happened | A Word document used the Follina bug (CVE-2022-30190) to run PowerShell and download the next stage.'
+  - 'How I found it | Windows event logs in Timeline Explorer, C2 traffic in Brim, decoded in CyberChef.'
+result: 'The attacker reached SYSTEM rights, added two administrator accounts and installed a service that starts by itself.'
 ---
 
 ## Executive Summary

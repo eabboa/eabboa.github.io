@@ -1,100 +1,73 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { resolveRelative } from "../util/path"
-import {
-  areaLabel,
-  areaOf,
-  attackVersion,
-  investigationsIn,
-  list,
-  projectsIn,
-  roadMap,
-  shortTitle,
-  text,
-} from "../util/records"
-import { lightOf } from "../util/trails"
-import { ProjectArt } from "./ProjectArt"
+import { areaLabel, areaOf, investigationsIn, list, projectsIn } from "../util/records"
+import { ProjectCards } from "./ProjectCards"
+import { RecordRows } from "./RecordList"
 
-const inWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
-  "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen"] // prettier-ignore
-
-// The road of the hero turns into a map here: one trail per investigation, one column per tactic
+// Projects, certificates and write-ups, in this order.
+// Certificates come from content/index.md as "Name | what it is | month and year | link"
 export default (() => {
   const HomeWork: QuartzComponent = ({ allFiles, fileData }: QuartzComponentProps) => {
     const slug = fileData.slug!
-    const map = roadMap(allFiles)
-    const investigations = investigationsIn(allFiles)
-    const count = investigations.length
+    const writeUps = investigationsIn(allFiles)
+    const areas = [...new Set(writeUps.map((f) => areaOf(f.slug!)))].sort()
     return (
       <>
-        <section class="traces" id="investigations">
-          <div class="traces-head">
-            <h2>{inWords[count] ?? count} investigations, one trail each</h2>
-            <p>
-              Each trail follows one attack through the MITRE ATT&CK tactics, from the way in to the
-              damage. Open one to see how I found it.
-            </p>
-          </div>
-          <div class="traces-body">
-            <ol class="trace-list">
-              {investigations.map((file) => (
-                <li
-                  data-trail={file.slug}
-                  style={{ "--light-trail": `rgb(${lightOf(areaOf(file.slug!)).join(" ")})` }}
-                >
-                  <a href={resolveRelative(slug, file.slug!)}>
-                    <span class="trace-title">{shortTitle(file)}</span>
-                    <span class="trace-about">
-                      {areaLabel(areaOf(file.slug!))}
-                      {text(file, "source") && <span>{text(file, "source")}</span>}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <div class="trace-map" aria-hidden="true">
-              <div class="trace-frame" data-road="map"></div>
-              <ol class="trace-columns">
-                {map.columns.map((name) => (
-                  <li>{name}</li>
-                ))}
-              </ol>
-              <script
-                type="application/json"
-                id="road-data"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(map.trails).replaceAll("<", "\\u003c"),
-                }}
-              ></script>
-            </div>
-          </div>
-          <p class="attack-notice">
-            Technique names follow ATT&CK v{attackVersion}. ATT&CK is a registered trademark of The
-            MITRE Corporation.
-          </p>
+        <section id="projects">
+          <h2>Projects</h2>
+          <ProjectCards files={projectsIn(allFiles)} from={slug} />
         </section>
 
-        <section class="projects" id="projects">
-          <h2>Things I built</h2>
-          <div class="project-grid">
-            {projectsIn(allFiles).map((file) => {
-              const repo = text(file, "repo")
-              return (
-                <article class="project">
-                  <ProjectArt file={file} />
-                  <div class="project-words">
-                    <h3>
-                      <a href={resolveRelative(slug, file.slug!)}>{shortTitle(file)}</a>
-                    </h3>
-                    <p>{text(file, "summary") ?? file.frontmatter?.description}</p>
-                    <p class="project-foot">
-                      <span>{list(file, "tools").join(", ")}</span>
-                      {repo && <a href={repo}>Code on GitHub</a>}
-                    </p>
-                  </div>
-                </article>
+        <section id="certificates">
+          <h2>Certificates</h2>
+          <ul class="certificates">
+            {list(fileData, "credentials").map((line) => {
+              const [name, what, date, link] = line.split("|").map((part) => part.trim())
+              const inside = (
+                <>
+                  <b>
+                    {name.split(" ").map((word, i) => (
+                      <>
+                        {i > 0 && " "}
+                        <span>{word}</span>
+                      </>
+                    ))}
+                  </b>
+                  <span>{what}</span>
+                  <span class="when">{link ? `${date}, verify` : date}</span>
+                </>
               )
+              return <li>{link ? <a href={link}>{inside}</a> : <div>{inside}</div>}</li>
             })}
-          </div>
+          </ul>
+        </section>
+
+        <section id="write-ups" class="write-ups">
+          <h2>Write-ups</h2>
+          <fieldset class="filter">
+            <legend>Show</legend>
+            <label>
+              <input type="radio" name="area" value="all" checked />
+              All {writeUps.length}
+            </label>
+            {areas.map((area) => (
+              <label>
+                <input type="radio" name="area" value={area} />
+                {areaLabel(area)}
+              </label>
+            ))}
+          </fieldset>
+          <style
+            dangerouslySetInnerHTML={{
+              __html: areas
+                .map(
+                  (area) =>
+                    `.write-ups:has([value="${area}"]:checked) .records li:not([data-area="${area}"])`,
+                )
+                .join(",")
+                .concat("{display:none}"),
+            }}
+          />
+          <RecordRows files={writeUps} from={slug} />
         </section>
       </>
     )

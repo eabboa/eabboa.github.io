@@ -9,6 +9,10 @@ tools:
   - Wireshark
 attack:
   - T1557
+answer:
+  - 'What happened | A machine on the local network answered DNS questions about the company login page.'
+  - 'How I found it | Hid the real DNS server''s answers with a Wireshark filter and looked at what was left.'
+result: '192.168.10.55 was pretending to be the real DNS server, 192.168.10.2.'
 ---
 
 ## 1. Executive Brief

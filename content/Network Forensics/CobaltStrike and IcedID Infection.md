@@ -12,6 +12,10 @@ attack:
   - T1204.002
   - T1105
   - T1071.001
+answer:
+  - 'What happened | A user opened a malicious link and the computer downloaded 4564.exe, a Cobalt Strike payload.'
+  - 'How I found it | Suricata alerts, DNS and HTTP logs in Brim, then VirusTotal.'
+result: 'One computer was talking to both Cobalt Strike and IcedID servers.'
 ---
 
 ## Executive Summary

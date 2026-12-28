@@ -10,6 +10,10 @@ tools:
 attack:
   - T1557
   - T1040
+answer:
+  - 'What happened | An attacker in the middle turned a login page from HTTPS into plain HTTP.'
+  - 'How I found it | The TLS handshake was missing in Wireshark, so I searched for HTTP POST requests.'
+result: 'The login went over the network in plain text, straight to the attacker.'
 ---
 
 ## 1. Executive Brief

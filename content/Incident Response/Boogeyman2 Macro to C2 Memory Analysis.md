@@ -15,6 +15,10 @@ attack:
   - T1027
   - T1053.005
   - T1071.001
+answer:
+  - 'What happened | A fake CV in Word format ran a macro. The macro downloaded a script, and the script downloaded the malware.'
+  - 'How I found it | olevba for the macro, then Volatility on the memory image for processes and connections.'
+result: 'updater.exe called 128.199.95.189 on port 8080, and a scheduled task brings the attacker back every day at 09:00.'
 ---
 
 ## Executive Summary

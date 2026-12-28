@@ -15,6 +15,10 @@ attack:
   - T1082
   - T1005
   - T1048.003
+answer:
+  - 'What happened | An employee opened a fake invoice shortcut. It ran hidden PowerShell that searched the computer for passwords.'
+  - 'How I found it | PowerShell script block logs, read with jq. Then the web and DNS traffic in Wireshark.'
+result: 'A KeePass password database left the network inside DNS queries.'
 ---
 
 ## Executive Summary

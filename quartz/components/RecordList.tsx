@@ -1,38 +1,41 @@
 import { QuartzPluginData } from "../plugins/vfile"
 import { FullSlug, resolveRelative } from "../util/path"
-import { areaLabel, areaOf, isoDay, published, roadMap, shortTitle, text } from "../util/records"
-import { TrailMark } from "./Scenery"
+import {
+  areaLabel,
+  areaOf,
+  isoDay,
+  published,
+  readableDay,
+  shortTitle,
+  text,
+} from "../util/records"
 
-/** Rows with title, facts and the little picture of the trail */
+/** One row per page: title, what came out of it, area and date */
 export const RecordRows = ({
   files,
   from,
-  allFiles,
+  showArea = true,
 }: {
   files: QuartzPluginData[]
   from: FullSlug
-  allFiles: QuartzPluginData[]
-}) => {
-  const trails = new Map(roadMap(allFiles).trails.map((t) => [t.slug, t]))
-  return (
-    <ul class="records">
-      {files.map((file) => {
-        const area = areaOf(file.slug!)
-        const trail = trails.get(file.slug!)
-        return (
-          <li>
-            <a href={resolveRelative(from, file.slug!)}>
-              <span class="record-title">{shortTitle(file)}</span>
-              <span class="record-about">
-                {areaLabel(area)}
-                <span>{text(file, "source")}</span>
-                <time datetime={isoDay(published(file))}>{isoDay(published(file))}</time>
-              </span>
-              {trail && trail.hits.length > 0 && <TrailMark area={area} hits={trail.hits} />}
-            </a>
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
+  showArea?: boolean
+}) => (
+  <ul class="records">
+    {files.map((file) => {
+      const area = areaOf(file.slug!)
+      const date = published(file)
+      return (
+        <li data-area={area}>
+          <a href={resolveRelative(from, file.slug!)}>
+            <span class="record-title">{shortTitle(file)}</span>
+            <span class="record-result">{text(file, "result")}</span>
+            <span class="record-about">
+              {showArea && <span>{areaLabel(area)}</span>}
+              {date && <time datetime={isoDay(date)}>{readableDay(date)}</time>}
+            </span>
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+)

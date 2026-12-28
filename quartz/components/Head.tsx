@@ -66,7 +66,7 @@ export default (() => {
         )}
         <link
           rel="preload"
-          href={joinSegments(baseDir, "static/fonts/mona-sans-latin-wdth-normal.woff2")}
+          href={joinSegments(baseDir, "static/fonts/dm-sans-latin.woff2")}
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
@@ -108,6 +108,7 @@ export default (() => {
         <link rel="icon" href={joinSegments(baseDir, "static/icon.svg")} type="image/svg+xml" />
         <link rel="icon" href={iconPath} type="image/png" sizes="180x180" />
         <link rel="apple-touch-icon" href={iconPath} />
+        <meta name="color-scheme" content="dark" />
         <meta name="theme-color" content={cfg.theme.colors.darkMode.light} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />

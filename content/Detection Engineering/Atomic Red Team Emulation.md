@@ -16,6 +16,10 @@ attack:
   - T1552.001
   - T1543.003
   - T1491
+answer:
+  - 'What I did | Ran simulated attacks on a Windows machine with Atomic Red Team.'
+  - 'What I looked for | The traces each one leaves in Sysmon events, and what normal software does in the same place.'
+result: 'Two Splunk searches, and one gap: process logs alone are weak against a fake login window.'
 ---
 
 ## Summary

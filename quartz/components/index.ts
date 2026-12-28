@@ -24,7 +24,7 @@ import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import TopBar from "./TopBar"
-import HomeHero from "./HomeHero"
+import ProfileCard from "./ProfileCard"
 import HomeWork from "./HomeWork"
 import PageIntro from "./PageIntro"
 import RelatedPosts from "./RelatedPosts"
@@ -56,7 +56,7 @@ export {
   Flex,
   ConditionalRender,
   TopBar,
-  HomeHero,
+  ProfileCard,
   HomeWork,
   PageIntro,
   RelatedPosts,

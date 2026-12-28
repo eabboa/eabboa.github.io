@@ -87,7 +87,6 @@ export default ((opts?: Partial<FolderContentOptions>) => {
       ...props,
       sort: options.sort,
       allFiles: allPagesInFolder,
-      everything: allFiles,
     }
 
     return (

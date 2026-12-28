@@ -2,127 +2,142 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import { unescapeHTML } from "../util/escape"
 import readingTime from "reading-time"
 import { FullSlug, resolveRelative } from "../util/path"
-import { areaOf, isoDay, list, published, roadMap, text } from "../util/records"
-import { lightOf } from "../util/trails"
-import { Hills, TrailBand } from "./Scenery"
-import { ProjectArt } from "./ProjectArt"
+import {
+  areaOf,
+  isoDay,
+  list,
+  pairs,
+  published,
+  readableDay,
+  techniquesOf,
+  text,
+} from "../util/records"
 // @ts-ignore
 import script from "./scripts/zoom.inline"
 
 const words = {
   en: {
-    published: "Published",
-    updated: "Updated",
-    length: "Length",
+    locale: "en-GB",
+    short: "In short",
+    result: "Result",
+    updated: "updated",
     minutes: (n: number) => `${n} min read`,
-    source: "Source",
     tools: "Tools",
-    code: "Code",
-    onGitHub: "View on GitHub",
+    techniques: "ATT&CK",
+    source: "Source",
+    code: "Code on GitHub",
   },
   tr: {
-    published: "Yayın tarihi",
-    updated: "Güncelleme",
-    length: "Okuma süresi",
-    minutes: (n: number) => `${n} dakika`,
-    source: "Kaynak",
+    locale: "tr-TR",
+    short: "Kısaca",
+    result: "Sonuç",
+    updated: "güncelleme",
+    minutes: (n: number) => `${n} dakikada okunur`,
     tools: "Araçlar",
-    code: "Kod",
-    onGitHub: "GitHub'da görüntüle",
+    techniques: "ATT&CK",
+    source: "Kaynak",
+    code: "Kod GitHub'da",
   },
 }
 
-// Header of every page except the home page: a night sky with the title,
-// and under it the trail of the investigation or the picture of the project
+// Top of every page except the home page: title, then a box that answers
+// what happened, how it was found and what came out of it
 export default (() => {
   const PageIntro: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
     const slug = fileData.slug! as FullSlug
     const title = fileData.frontmatter?.title
-    const area = areaOf(slug)
-    const sky = { "--light-trail": `rgb(${lightOf(area).join(" ")})` }
     if (slug.endsWith("index") || slug.startsWith("tags/")) {
       return (
-        <div class="intro intro-list" style={sky}>
-          <Hills seed={slug} />
-          <div class="intro-words">
-            <h1>{title}</h1>
-            <p class="intro-text">{unescapeHTML(fileData.text ?? "")}</p>
-          </div>
+        <div class="intro">
+          <h1>{title}</h1>
+          <p class="intro-text">{unescapeHTML(fileData.text ?? "")}</p>
         </div>
       )
     }
 
     const turkish = fileData.frontmatter?.lang === "tr"
     const t = turkish ? words.tr : words.en
-    const folder = allFiles.find((f) => f.slug === `${area}/index`)
-    const trail = roadMap(allFiles).trails.find((x) => x.slug === slug)
+    const folder = allFiles.find((f) => f.slug === `${areaOf(slug)}/index`)
+    const answer = pairs(fileData, "answer")
+    const result = text(fileData, "result")
+    const techniques = list(fileData, "attack").length > 0 ? techniquesOf(fileData) : []
     const tools = turkish ? [] : list(fileData, "tools")
     const source = turkish ? undefined : text(fileData, "source")
     const repo = text(fileData, "repo")
-    const first = isoDay(published(fileData))
-    const last = isoDay(fileData.dates?.modified)
+    const first = published(fileData)
+    const last = fileData.dates?.modified
 
     return (
-      <>
-        <div class="intro" style={sky}>
-          <div class="intro-words">
-            {folder && (
-              <p class="intro-area">
-                <a href={resolveRelative(slug, folder.slug!)}>{folder.frontmatter?.title}</a>
-              </p>
+      <div class="intro">
+        {folder && (
+          <p class="intro-area" lang="en">
+            <a href={resolveRelative(slug, folder.slug!)}>{folder.frontmatter?.title}</a>
+          </p>
+        )}
+        <h1>{title}</h1>
+        <p class="intro-meta">
+          <time datetime={isoDay(first)}>{readableDay(first, t.locale)}</time>
+          {isoDay(last) > isoDay(first) && (
+            <span>
+              {t.updated} <time datetime={isoDay(last)}>{readableDay(last, t.locale)}</time>
+            </span>
+          )}
+          <span>{t.minutes(Math.ceil(readingTime(fileData.text ?? "").minutes))}</span>
+        </p>
+        <section class="answer" aria-label={t.short}>
+          <dl>
+            {answer.map(([label, value]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+            {result && (
+              <div class="answer-result">
+                <dt>{t.result}</dt>
+                <dd>{result}</dd>
+              </div>
             )}
-            <h1>{title}</h1>
-            <p class="intro-text">{fileData.frontmatter?.description}</p>
-          </div>
-          {trail ? (
-            <TrailBand area={area} hits={trail.hits} />
-          ) : (
-            <div class="art-band">
-              <ProjectArt file={fileData} />
-            </div>
-          )}
-        </div>
-        <dl class="facts">
-          <div>
-            <dt>{t.published}</dt>
-            <dd>
-              <time datetime={first}>{first}</time>
-            </dd>
-          </div>
-          {last > first && (
-            <div>
-              <dt>{t.updated}</dt>
-              <dd>
-                <time datetime={last}>{last}</time>
-              </dd>
-            </div>
-          )}
-          <div>
-            <dt>{t.length}</dt>
-            <dd>{t.minutes(Math.ceil(readingTime(fileData.text ?? "").minutes))}</dd>
-          </div>
-          {source && (
-            <div>
-              <dt>{t.source}</dt>
-              <dd>{source}</dd>
-            </div>
-          )}
-          {tools.length > 0 && (
-            <div>
-              <dt>{t.tools}</dt>
-              <dd>{tools.join(", ")}</dd>
-            </div>
-          )}
+            {answer.length === 0 && !result && (
+              <div>
+                <dt>{t.short}</dt>
+                <dd>{fileData.frontmatter?.description}</dd>
+              </div>
+            )}
+            {techniques.length > 0 && (
+              <div class="answer-small">
+                <dt>{t.techniques}</dt>
+                <dd>
+                  <ul>
+                    {techniques.map(({ id, name, url }) => (
+                      <li>
+                        <a href={url}>{name}</a> {id}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+            {tools.length > 0 && (
+              <div class="answer-small">
+                <dt>{t.tools}</dt>
+                <dd>{tools.join(", ")}</dd>
+              </div>
+            )}
+            {source && (
+              <div class="answer-small">
+                <dt>{t.source}</dt>
+                <dd>{source}</dd>
+              </div>
+            )}
+          </dl>
           {repo && (
-            <div>
-              <dt>{t.code}</dt>
-              <dd>
-                <a href={repo}>{t.onGitHub}</a>
-              </dd>
-            </div>
+            <a class="button" href={repo}>
+              {t.code}
+            </a>
           )}
-        </dl>
-      </>
+        </section>
+      </div>
     )
   }
 

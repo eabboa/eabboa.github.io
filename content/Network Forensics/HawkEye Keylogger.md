@@ -12,6 +12,10 @@ attack:
   - T1071.003
   - T1048.003
   - T1029
+answer:
+  - 'What happened | A user downloaded tkraw_Protected99.exe from a fake invoice site. It was a keylogger.'
+  - 'How I found it | Followed the SMTP stream in the packet capture and decoded the base64.'
+result: 'Passwords from Chrome, Internet Explorer and Outlook were emailed out every 10 minutes.'
 ---
 
 ## Executive Summary
