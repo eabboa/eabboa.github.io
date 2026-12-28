@@ -30,11 +30,7 @@ export const RecordRows = ({
             <span class="record-title">{shortTitle(file)}</span>
             <span class="record-result">{text(file, "summary") ?? text(file, "result")}</span>
             <span class="record-about">
-              {showArea && (
-                <span class="area" data-area={area}>
-                  {areaLabel(area)}
-                </span>
-              )}
+              {showArea && <span>{areaLabel(area)}</span>}
               {date && <time datetime={isoDay(date)}>{readableDay(date)}</time>}
             </span>
           </a>

@@ -8,6 +8,8 @@ import {
   investigationsIn,
   list,
   projectsIn,
+  published,
+  readableDay,
   shortTitle,
   text,
 } from "../util/records"
@@ -86,14 +88,13 @@ export default (() => {
           </h2>
           <ul>
             {writeUps.slice(0, SHOWN).map((file) => {
-              const area = areaOf(file.slug!)
               return (
                 <li>
                   <a href={resolveRelative(slug, file.slug!)}>
                     <b>{shortTitle(file)}</b>
-                    <span class="area" data-area={area}>
-                      {areaLabel(area)}
-                    </span>
+                    <small>
+                      {areaLabel(areaOf(file.slug!))}, {readableDay(published(file))}
+                    </small>
                   </a>
                 </li>
               )

@@ -247,22 +247,19 @@ b {
 .tabs {
   display: flex;
   align-items: center;
-  align-self: flex-end;
-  gap: 0.35rem;
-  padding: 0.55rem 0.8rem 0.55rem 1.1rem;
-  background: $raised;
-  border: solid $line;
-  border-width: 0 0 1px 1px;
-  border-radius: 0 17px 0 17px;
+  justify-content: space-between;
+  padding: 0.55rem calc(var(--pad) - 0.6rem) 0.55rem var(--pad);
+  border-bottom: 1px solid $line;
   nav {
     display: flex;
+    gap: 1.75rem;
   }
   nav a {
-    white-space: nowrap;
-    padding: 0.4rem 0.75rem;
+    padding: 0.4rem 0;
     color: var(--darkgray);
     font-weight: 500;
     text-decoration: none;
+    white-space: nowrap;
     &:hover {
       color: var(--dark);
     }
@@ -332,33 +329,36 @@ b {
 
 // Home page: About, projects, certificates and write-ups on one screen, each in its own blocks
 body[data-slug="index"] article {
-  // About starts on the line of the tabs
-  margin-top: -1.9rem;
+  padding-top: 1.5rem;
   h2 {
-    display: none;
+    margin: 0 0 0.7rem;
+    font-size: 1.375rem;
   }
+  // the text stands in one block, like everything under it
   p {
     margin: 0;
-    max-width: 50rem;
-    &:first-of-type {
-      padding-top: 2.6rem;
-      color: var(--dark);
-      font-size: 1.375rem;
-      font-weight: 500;
-      line-height: 1.4;
-      letter-spacing: -0.008em;
-    }
-    & + p {
-      max-width: none;
-      margin-top: 0.6rem;
-      font-size: 1.0625rem;
-    }
+    padding: 0.95rem 1.1rem 0;
+    background: $raised;
+    border: solid #333338;
+    border-width: 1px 1px 0;
+    border-radius: 12px 12px 0 0;
+    color: var(--dark);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    text-wrap: wrap;
+  }
+  p:last-child {
+    padding: 0.35rem 1.1rem 0.95rem;
+    border-width: 0 1px 1px;
+    border-radius: 0 0 12px 12px;
+    color: #c9c7c1;
+    font-size: 1rem;
   }
 }
 .overview {
   display: grid;
-  gap: 1.75rem;
-  margin-top: 1.75rem;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
   h2 {
     margin: 0 0 0.7rem;
     font-size: 1.375rem;
@@ -452,47 +452,22 @@ body[data-slug="index"] article {
 .newest {
   position: relative;
   li > a {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.4rem 1rem;
+    display: block;
   }
   b {
     font-size: 1.0625rem;
+  }
+  small {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--gray);
+    font-size: 0.9375rem;
   }
   p {
     position: absolute;
     top: 0.15rem;
     right: 0;
     margin: 0;
-  }
-}
-
-// One colour per area, the same on every list
-.area {
-  --tint: #f0b64a;
-  padding: 0.12rem 0.6rem;
-  border-radius: 7px;
-  background: color-mix(in srgb, var(--tint) 16%, transparent);
-  color: color-mix(in srgb, var(--tint) 82%, #fff);
-  font-size: 0.875rem;
-  font-weight: 500;
-  white-space: nowrap;
-  &[data-area="Network-Forensics"] {
-    --tint: #5fa8ff;
-  }
-  &[data-area="Incident-Response"] {
-    --tint: #ff7d6b;
-  }
-  &[data-area="Detection-Engineering"] {
-    --tint: #5fd39a;
-  }
-  &[data-area="Malware-Analysis"] {
-    --tint: #c792f2;
-  }
-  &[data-area="SIEM-Hunting"] {
-    --tint: #4fcfd6;
   }
 }
 
@@ -584,7 +559,7 @@ body[data-slug="index"] article {
 
 // Top of a write-up or project
 .intro {
-  padding-top: 0.5rem;
+  padding-top: 2rem;
   h1 {
     margin: 0;
     max-width: 44rem;
@@ -935,17 +910,26 @@ body[data-slug="index"] .panel > footer {
       top: 1rem;
       padding-block: 1.25rem;
     }
-    article p:first-of-type {
-      padding-top: 2.1rem;
-      font-size: 1.25rem;
+    .tabs {
+      padding-block: 0.25rem;
     }
-    article p + p {
-      margin-top: 0.3rem;
-      font-size: 1rem;
+    article {
+      padding-top: 0.8rem;
+      h2 {
+        margin-bottom: 0.4rem;
+        font-size: 1.25rem;
+      }
+      p {
+        padding-top: 0.55rem;
+        font-size: 1rem;
+      }
+      p:last-child {
+        padding-block: 0.15rem 0.55rem;
+      }
     }
     .overview {
-      gap: 1rem;
-      margin-top: 1rem;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
       h2 {
         margin-bottom: 0.4rem;
         font-size: 1.25rem;
@@ -954,7 +938,7 @@ body[data-slug="index"] .panel > footer {
         gap: 0.55rem;
       }
       li > * {
-        padding: 0.55rem 0.9rem;
+        padding: 0.5rem 0.9rem;
       }
       b {
         font-size: 1.0625rem;
@@ -964,27 +948,45 @@ body[data-slug="index"] .panel > footer {
 }
 @media (max-height: 43rem) and (min-width: 60.01rem) {
   body[data-slug="index"] {
-    article p:first-of-type {
-      padding-top: 1.95rem;
-      line-height: 1.3;
+    .page {
+      padding-block: 0.6rem;
+    }
+    article {
+      padding-top: 0.6rem;
+      h2 {
+        margin-bottom: 0.3rem;
+        font-size: 1.125rem;
+      }
+      p {
+        padding-top: 0.35rem;
+        line-height: 1.4;
+      }
+      p:last-child {
+        padding-block: 0 0.35rem;
+      }
+    }
+    .newest p {
+      top: 0;
+      line-height: 1.4;
     }
     .overview {
-      gap: 0.75rem;
-      margin-top: 0.75rem;
+      gap: 0.7rem;
+      margin-top: 0.7rem;
+      h2 {
+        margin-bottom: 0.3rem;
+        font-size: 1.125rem;
+      }
       ul {
-        gap: 0.45rem;
+        gap: 0.4rem;
       }
       li > * {
-        padding-block: 0.36rem;
+        padding-block: 0.3rem;
       }
       svg {
         width: 1.4rem;
         height: 1.4rem;
         padding: 0.5rem;
       }
-    }
-    .newest li > a {
-      row-gap: 0.1rem;
     }
   }
 }
@@ -1079,25 +1081,6 @@ body[data-slug="index"] .panel > footer {
   .card-links {
     max-width: none;
   }
-  .tabs {
-    align-self: stretch;
-    justify-content: space-between;
-    gap: 0;
-    padding: 0.4rem 0.4rem 0.4rem 0.6rem;
-    border-width: 0 0 1px;
-    border-radius: 17px 17px 0 0;
-    nav a {
-      padding: 0.45rem 0.45rem;
-      font-size: 0.9375rem;
-    }
-  }
-  body[data-slug="index"] article {
-    margin-top: 1.25rem;
-  }
-  body[data-slug="index"] article p:first-of-type {
-    padding-top: 0;
-    font-size: 1.25rem;
-  }
   .overview :is(.projects, .newest) ul {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1135,12 +1118,6 @@ body[data-slug="index"] .panel > footer {
   }
   .table-container > table {
     min-width: 36rem;
-  }
-}
-@media (max-width: 23.5rem) {
-  .tabs nav a {
-    padding-inline: 0.28rem;
-    font-size: 0.8125rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
