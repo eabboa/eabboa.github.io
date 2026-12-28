@@ -1,5 +1,7 @@
 ---
 title: Enes Arda Baydaş
+seoTitle: "Enes Arda Baydaş | Entra ID, Microsoft Sentinel and SOC Automation"
+modified: 2026-12-28
 socialImage: og-home.png
 description: I build Microsoft security automation, from Entra ID identity lifecycle to AI-augmented SOC triage. SC-300, SC-200, Security+, TryHackMe top 1% globally. Marmara MIS student in Istanbul.
 ---
@@ -47,16 +49,20 @@ Contact: enesardabaydas@gmail.com
 * TryHackMe — SOC Level 1 completed, top 1% globally
 
 ### 🔬 Lab Research & Write-ups
-* **[Malware Analysis](Malware-Analysis):** Static and dynamic triage of
+* **[Malware Analysis](Malware-Analysis/):** Static and dynamic triage of
   obfuscated payloads (Cryptbot, loaders). Memory forensics on WannaCry and
   Agent Tesla VBA droppers.
-* **[Network Forensics](Network-Forensics):** PCAP analysis of C2 traffic,
+  Read: [WannaCry with Volatility 3](WannaCry%20Memory%20Forensics%20Analysis.md), [Agent Tesla dropper](Agent%20Tesla%20VBA%20Dropper.md)
+* **[Network Forensics](Network-Forensics/):** PCAP analysis of C2 traffic,
   ARP and DNS spoofing, Cobalt Strike and IcedID infections.
-* **[Detection Engineering](Detection-Engineering) & [SIEM Hunting](SIEM-Hunting):**
+  Read: [ARP spoofing](ARP%20Spoofing%20Competing%20MITM%20Analysis.md), [DNS spoofing](Local%20DNS%20Spoofing%20Activity%20Analysis.md), [SSL stripping](SSL%20Stripping%20Analysis.md), [Cobalt Strike and IcedID](CobaltStrike%20and%20IcedID%20Infection.md), [HawkEye keylogger](HawkEye%20Keylogger.md)
+* **[Detection Engineering](Detection-Engineering/) & [SIEM Hunting](SIEM-Hunting/):**
   Splunk and ELK hunting, custom YARA and Snort signatures, Atomic Red Team
   emulation against Sysmon.
-* **[Incident Response](Incident-Response):** Playbook containment and forensic
+  Read: [Atomic Bird Goes Purple](Atomic%20Red%20Team%20Emulation.md), [ItsyBitsy in Kibana](BITSAdmin%20LOLBin%20C2%20Traffic%20in%20Kibana.md), [BITS Jobs hunt](LOLBin%20C2%20Beaconing%20via%20BITS%20Jobs.md), [AI as C2](AI%20as%20C2%20Theoretical_Analysis.md)
+* **[Incident Response](Incident-Response/):** Playbook containment and forensic
   timeline reconstruction on live breach scenarios (Boogeyman, Follina).
+  Read: [Boogeyman 1](Boogeyman1%20Phishing%20DNS%20Exfiltration.md), [Boogeyman 2](Boogeyman2%20Macro%20to%20C2%20Memory%20Analysis.md), [Tempest](Tempest%20IR%20Follina%20Killchain.md)
 
 ## Languages
 

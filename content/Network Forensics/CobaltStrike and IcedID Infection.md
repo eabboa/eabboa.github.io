@@ -1,8 +1,10 @@
 ---
+title: "Cobalt Strike and IcedID PCAP Analysis with Brim"
+description: "PCAP analysis of a host infected with Cobalt Strike and IcedID: Brim queries for DNS, HTTP and Suricata alerts, VirusTotal checks, C2 IP addresses and other IOCs."
 date: 2026-03-16
+modified: 2026-12-28
 ---
 
-### CobaltStrike and IcedID Infection: Network Traffic Analysis and C2 Identification
 
 **Date:** 2026-03-16  
 
@@ -16,7 +18,7 @@ date: 2026-03-16
 
 ---
 
-### Executive Summary
+## Executive Summary
 
 An internal host (`10.22.5.47`) was compromised after a user executed a malicious link, leading to the download of a CobaltStrike payload (`4564.exe`) from an external staging server. 
 
@@ -98,7 +100,7 @@ class N5,N9,N10 output
 
 ````
 
-### Findings
+## Findings
 
 | IOC Type      | Value                                                              | Context                                   |
 | ------------- | ------------------------------------------------------------------ | ----------------------------------------- |
@@ -112,7 +114,7 @@ class N5,N9,N10 output
 
 ---
 
-### Detection
+## Detection
 
 **Signal** Initial network speed degradation and anomalous traffic activity from an internal endpoint prompted a review of network capture logs. Suricata intrusion detection alerts concurrently flagged events categorized as "A Network Trojan was detected" and "Potentially Bad Traffic".
 
@@ -120,23 +122,23 @@ class N5,N9,N10 output
 
 DNS query frequency analysis surfaced suspicious requests for `.top` top-level domains, specifically `hashingold[.]top` and `ouldmakeithapp[.]top`. OSINT correlation confirmed these domains are actively utilized in malicious campaigns (T1071.001). 
 
-<img width="708" height="788" alt="hello" src="https://github.com/user-attachments/assets/2b81746b-0aef-44b2-b078-bfd5a71f3af8" />
+<img width="708" height="788" alt="Brim DNS query counts with hashingold.top at the top" src="https://github.com/user-attachments/assets/2b81746b-0aef-44b2-b078-bfd5a71f3af8" />
 
-<img width="900" height="936" alt="Pasted image 20260316080011" src="https://github.com/user-attachments/assets/a7265d64-18c0-4014-bddb-7a53d8d250c5" />
+<img width="900" height="936" alt="VirusTotal passive DNS results for the malicious domains" src="https://github.com/user-attachments/assets/a7265d64-18c0-4014-bddb-7a53d8d250c5" />
 
 
 Pivoting to identify redundant access channels revealed the compromised host establishing secondary C2 communications with `185[.]70[.]184[.]43` and `159[.]89[.]171[.]14`. Threat intelligence integration identified a payload associated with the `159[.]89[.]171[.]14` infrastructure (`cbd2e49a...exe`) as the IcedID malware. 
 
-<img width="705" height="380" alt="Pasted image 20260316080109" src="https://github.com/user-attachments/assets/828276c0-e45a-4020-b124-37bc436ca8e9" />
-<img width="1283" height="1013" alt="Pasted image 20260316080143" src="https://github.com/user-attachments/assets/eed1e118-31c5-4df9-8f3f-19c0c1d1d61b" />
-<img width="1176" height="917" alt="Pasted image 20260316080201" src="https://github.com/user-attachments/assets/c9fd6115-4683-43dc-bb43-a0bfa02e4be3" />
+<img width="705" height="380" alt="Brim Suricata alert counts by destination IP address" src="https://github.com/user-attachments/assets/828276c0-e45a-4020-b124-37bc436ca8e9" />
+<img width="1283" height="1013" alt="VirusTotal relations for 159.89.171.14" src="https://github.com/user-attachments/assets/eed1e118-31c5-4df9-8f3f-19c0c1d1d61b" />
+<img width="1176" height="917" alt="VirusTotal detections for the IcedID executable hash" src="https://github.com/user-attachments/assets/c9fd6115-4683-43dc-bb43-a0bfa02e4be3" />
 
 
 **Why This Technique Is Dangerous** CobaltStrike and IcedID hide communication within standard web traffic. Attackers switch between these tools to maintain a permanent foothold. Standard network security fails to detect this activity unless TLS inspection and strict DNS filtering are active.
 
 ---
 
-### Open Threads
+## Open Threads
 
 * **Initial Access Vector:** The specific malicious URL or phishing email the user clicked to initiate the infection chain is not present in the analyzed PCAP/logs.
 
@@ -144,7 +146,7 @@ Pivoting to identify redundant access channels revealed the compromised host est
 
 ---
 
-### Containment & Remediation
+## Containment & Remediation
 
 **Immediate**
 1. Isolate host `10.22.5.47` from the corporate network to prevent lateral movement.
@@ -157,7 +159,7 @@ Pivoting to identify redundant access channels revealed the compromised host est
 
 ---
 
-### Detection Gap Summary
+## Detection Gap Summary
 
 | Gap                        | Impact                                                                                                         | Recommended Fix                                                                                                        |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |

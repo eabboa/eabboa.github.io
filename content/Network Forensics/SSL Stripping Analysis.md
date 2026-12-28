@@ -1,8 +1,10 @@
 ---
+title: "SSL Stripping Detection in Wireshark: PCAP Analysis"
+description: "Detect SSL stripping in Wireshark: filter TLS Client Hello packets, spot the missing handshake, and find the login sent in cleartext over HTTP. Includes HSTS and DAI hardening."
 date: 2026-03-09
+modified: 2026-12-28
 ---
 
-# PCAP Analysis of SSL Stripping & Credential Theft
 
 **Date:** 2026-03-09
 
@@ -61,7 +63,7 @@ J --> L
 L --> M
 ````
 
-### 1. Executive Brief
+## 1. Executive Brief
 
 **Scenario:** Network traffic analysis identified a Man-in-the-Middle (MitM) attack targeting the local corporate authentication portal. The attacker downgraded the victim's secure connection (HTTPS) to plain text (HTTP) and captured login credentials.
 
@@ -69,7 +71,7 @@ L --> M
 
 **Business Impact:** Stolen corporate credentials enable unauthorized access, lateral movement, and data exfiltration. Interception of employee credentials constitutes a data breach requiring immediate KVKK incident notification and isolation to mitigate operational liabilities.
 
-### 2. The Investigation
+## 2. The Investigation
 
 **Trigger:** Investigation initiated following alerts of DNS spoofing linked to a rogue host (`192.168.10.55`) on the local subnet.
 
@@ -81,7 +83,7 @@ A baseline of normal TLS communications was established by filtering for standar
 
 **Wireshark Filter:** `tls.handshake.type == 1 && tls.handshake.extensions_server_name == "corp-login.acme-corp.local"`
 
-<img width="1031" height="501" alt="Pasted image 20260307192002" src="https://github.com/user-attachments/assets/ea07ccab-6a52-49c6-9cbf-e50aff339fa7" />
+<img width="1031" height="501" alt="Wireshark TLS Client Hello packets for corp-login.acme-corp.local" src="https://github.com/user-attachments/assets/ea07ccab-6a52-49c6-9cbf-e50aff339fa7" />
 
 
 **Observation:** During the attack window, the expected TLS handshake sequence ceases between the victim and the authentication server.
@@ -92,14 +94,14 @@ To locate the stolen credentials, traffic was filtered to isolate cleartext HTTP
 
 **Wireshark Filter:** `http.request.method == "POST" && ip.addr == 192.168.10.55`
 
-<img width="1026" height="255" alt="Pasted image 20260307192017" src="https://github.com/user-attachments/assets/aff55f81-e5fb-4354-881d-19e1718329ec" />
+<img width="1026" height="255" alt="HTTP stream with a login sent in cleartext, password redacted" src="https://github.com/user-attachments/assets/aff55f81-e5fb-4354-881d-19e1718329ec" />
 
 
 **Observation:** The victim endpoint transmitted an HTTP POST request containing user authentication variables in cleartext to the attacker's machine (`192.168.10.55`).
 
 **Inference:** The attacker acted as a proxy, presenting the victim with an HTTP connection while maintaining an HTTPS connection to the server, stripping encryption and harvesting credentials in transit.
 
-### 3. Indicators of Compromise (IOCs)
+## 3. Indicators of Compromise (IOCs)
 
 |**Artifact Type**|**Value**|**Context**|
 |---|---|---|
@@ -107,14 +109,14 @@ To locate the stolen credentials, traffic was filtered to isolate cleartext HTTP
 |**Victim IP**|`192.168.10.10`|Endpoint compromised via MitM downgrade attack.|
 |**Target Domain**|`corp-login.acme-corp.local`|Internal authentication portal impersonated by the attacker.|
 
-### 4. Behavioral Anomalies (TTPs)
+## 4. Behavioral Anomalies (TTPs)
 
 - **HTTP POST over Port 80:** Credentials submitted in cleartext to a domain strictly requiring Port 443 (HTTPS).
     
 - **Missing TLS Handshake:** Absence of expected `Client Hello` packets to the target domain during the authentication sequence.
     
 
-### 5. Remediation & Hardening
+## 5. Remediation & Hardening
 
 **Detection Logic:**
 

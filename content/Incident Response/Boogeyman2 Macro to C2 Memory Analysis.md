@@ -1,8 +1,10 @@
 ---
+title: "Boogeyman 2 Writeup (TryHackMe): Memory Forensics from Macro to C2"
+description: "TryHackMe Boogeyman 2 investigation: follow a malicious Word macro through wscript.exe to updater.exe, its C2 connection and the scheduled task that keeps it running. IOCs included."
 date: 2026-04-14
+modified: 2026-12-28
 ---
 
-### DFIR: Memory Analysis of Macro-Enabled Phishing and C2 Persistence
 
 **Date:** 2026-04-14  
 
@@ -16,7 +18,7 @@ date: 2026-04-14
 
 ---
 
-### Executive Summary
+## Executive Summary
 Quick Logistics LLC suffered a secondary compromise resulting from a spear-phishing email containing a malicious Microsoft Office attachment. Memory analysis revealed the Base64-encoded document utilized VBA macros to execute a JavaScript dropper, which subsequently downloaded and executed a persistent command-and-control (C2) payload. 
 
 **Risk Rating: High.** The threat actor successfully bypassed initial gateway controls, executed arbitrary code via Living-off-the-Land Binaries (wscript.exe), and established daily persistence via the Windows Registry and Scheduled Tasks. 
@@ -36,7 +38,7 @@ flowchart LR
 
 ---
 
-### Key Artifacts & Signatures
+## Key Artifacts & Signatures
 
 | Type (IOC / Artifact / Query) | Value / Location | Context & Significance |
 |-------------------------------|------------------|------------------------|
@@ -51,7 +53,7 @@ flowchart LR
 
 ---
 
-### Defense Posture Summary
+## Defense Posture Summary
 
 | Gap / Capability | Impact | Recommended Action / Result |
 |------------------|--------|-----------------------------|
@@ -61,7 +63,7 @@ flowchart LR
 
 ---
 
-### Technical Analysis
+## Technical Analysis
 
 **Trigger / Hypothesis**
 Following a suspected phishing attack against an employee (maxine.beck), a forensic memory dump (`WKSTN-2961.raw`) and a copy of the phishing email were provided for triage and analysis. The objective was to determine the extent of the compromise, identify the payloads, and uncover the persistence mechanism.
@@ -69,7 +71,7 @@ Following a suspected phishing attack against an employee (maxine.beck), a foren
 **Analytical Execution**
 Extraction of the email attachment revealed a Base64-encoded OLE2 Microsoft Office document (`Resume_WesleyTaylor.doc`). Static analysis of the decoded OLE stream utilizing `olevba` identified a malicious `AutoOpen` macro. 
 
-<img width="1898" height="790" alt="Pasted image 20260308084503" src="https://github.com/user-attachments/assets/bc9c583d-8cf5-49fd-b883-ab1dfb062fdc" />
+<img width="1898" height="790" alt="JavaScript dropper that downloads update.exe and saves it as updater.exe" src="https://github.com/user-attachments/assets/bc9c583d-8cf5-49fd-b883-ab1dfb062fdc" />
 
 The macro leveraged `Microsoft.XMLHTTP` to download a file named `update.png` from `files.boogeymanisback.lol` and utilized `Adodb.Stream` to save it to disk as a JavaScript file (`C:\ProgramData\update.js`). It subsequently executed this script using `WScript.Shell`. Memory analysis via Volatility's `pslist` plugin confirmed this execution chain, showing `wscript.exe` (PID 4260) spawned as a child process of `WINWORD.EXE` (PID 1124).
 
@@ -103,7 +105,7 @@ The threat actor demonstrated a sophisticated chain relying heavily on "Living o
 
 ---
 
-### Remediation & Hardening
+## Remediation & Hardening
 
 **Immediate Response**
 1.  Isolate the compromised workstation (`WKSTN-2961`) from the corporate network immediately.

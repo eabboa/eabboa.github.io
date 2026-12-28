@@ -1,8 +1,10 @@
 ---
+title: "Entra ID Joiner-Mover-Leaver Lab with PowerShell and Graph"
+description: "Hands-on Microsoft Entra ID lab: HR-driven joiner, mover and leaver scripts in PowerShell and Microsoft Graph, plus Conditional Access, PIM, access packages and access reviews."
 date: 2026-11-04
+modified: 2026-12-28
 ---
 
-# Entra ID Joiner-Mover-Leaver Lab
 
 [View the repo on GitHub](https://github.com/eabboa/entra-jml-lab)
 

@@ -17,8 +17,8 @@ const config: QuartzConfig = {
     },
     locale: "en-US",
     baseUrl: "enesardabaydas.dev",
-    ignorePatterns: ["private", "templates", ".obsidian"],
-    defaultDateType: "modified",
+    ignorePatterns: ["private", "templates", ".obsidian", "**/*.py"],
+    defaultDateType: "published",
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,

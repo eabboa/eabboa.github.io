@@ -40,3 +40,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell Bing, Yandex and other IndexNow engines about the update
+        continue-on-error: true
+        run: |
+          sleep 30
+          curl -s https://enesardabaydas.dev/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' \
+            | jq -R . | jq -s '{host: "enesardabaydas.dev", key: "7fc2495e4fad1b86253d4fe6fef9dd93", urlList: .}' \
+            | curl -s -w 'IndexNow HTTP %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' \
+              -d @- https://api.indexnow.org/indexnow

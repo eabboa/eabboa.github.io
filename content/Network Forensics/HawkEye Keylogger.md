@@ -1,8 +1,10 @@
 ---
+title: "HawkEye Writeup (CyberDefenders): Keylogger Exfiltration over SMTP"
+description: "CyberDefenders HawkEye PCAP analysis: how HawkEye Keylogger Reborn v9 was downloaded, which credentials it stole, and how it emailed them out over SMTP every 10 minutes."
 date: 2026-05-03
+modified: 2026-12-28
 ---
 
-# Network Forensics Analysis: HawkEye Keylogger Reborn v9
 
 **Date:** May 3, 2026
 
@@ -75,7 +77,7 @@ Post-execution, the malware targeted local credential stores and applications. P
 
 The adversary utilized a compromised or actor-controlled US-based Exim 4.91 mail server (`p3plcpnl0413[.]prod[.]phx3[.]secureserver[.]net`) to exfiltrate the staged data.
 
-<img width="1920" height="1200" alt="Pasted image 20260503092509" src="https://github.com/user-attachments/assets/b54e83ab-be12-4e06-8287-3817dca0ae23" />
+
 
 - **Exfiltration Target:** `sales[.]del@macwinlogistics[.]in`
     
@@ -85,7 +87,7 @@ The adversary utilized a compromised or actor-controlled US-based Exim 4.91 mail
     
 - **Data Encoding:** The email subject and body were base64 encoded. Decoding the subject line revealed the exact malware signature: `HawkEye Keylogger Reborn v9 Passwords Logs roman[.]mcguire BEIJING-5CD1-PC 173[.]66[.]146[.]112`.
 
-<img width="1919" height="842" alt="Pasted image 20260503093014" src="https://github.com/user-attachments/assets/714be270-7399-4952-8cb1-164dceb18bf7" />
+
 
 The network traffic analysis explicitly confirms a scheduled transfer (T1029), with the compromised system consistently beaconing out the stolen logs every 10 minutes.
 

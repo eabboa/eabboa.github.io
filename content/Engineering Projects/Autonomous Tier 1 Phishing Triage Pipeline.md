@@ -1,8 +1,10 @@
 ---
+title: "AI Phishing Triage Agent with LangGraph, FastMCP and Splunk"
+description: "How I built a phishing triage pipeline: a LangGraph ReAct agent extracts IOCs, checks VirusTotal through a FastMCP server and logs JSON verdicts to Splunk. Setup and errors included."
 date: 2026-05-03
+modified: 2026-12-28
 ---
 
-# Autonomous Tier 1 Phishing Triage Pipeline
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-0.5.4+-1C3C3C?style=flat-square)
@@ -47,7 +49,7 @@ graph TD
 
 ## Dashboard Preview
 
-<img width="1919" height="984" alt="Pasted image 20260405162020" src="https://github.com/user-attachments/assets/271aabda-ce45-47c3-aa63-124fc8de611c" />
+<img width="1919" height="984" alt="Splunk dashboard with threat distribution and recent phishing triage decisions" src="https://github.com/user-attachments/assets/271aabda-ce45-47c3-aa63-124fc8de611c" />
 
 *Single Pane of Glass dashboard showing the Threat Distribution pie chart (malicious vs. benign verdict breakdown) and the Recent Triage Decisions queue, populated from live Splunk queries against the `phishing_triage` index.*
 

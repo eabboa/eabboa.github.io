@@ -1,7 +1,8 @@
 ---
-title: "GSB WiFi giriş sayfası açılmıyor: KYK yurt interneti için çözüm"
+title: "wifi.gsb.gov.tr açılmıyor: GSB / KYK WiFi giriş sayfası çözümü"
 description: "GSBWIFI ağına bağlanıyorsunuz ama wifi.gsb.gov.tr açılmıyor mu? Nedenleri, elle çözümü ve sorunu kendisi bulup düzelten ücretsiz Windows script'i."
 date: 2026-12-26
+modified: 2026-12-28
 lang: tr
 tags:
   - gsb-wifi
@@ -19,8 +20,8 @@ Laptopunuz GSBWIFI ağına bağlanıyor ama `wifi.gsb.gov.tr` açılmıyorsa sor
 - GSB WiFi bağlanıyor ama internet yok
 - KYK WiFi giriş ekranı gelmiyor
 - `wifi.gsb.gov.tr` için "Bu siteye ulaşılamıyor" yazıyor
-- `DNS_PROBE_FINISHED_NXDOMAIN` ya da "DNS adresi bulunamadı" hatası çıkıyor
-- Yurt interneti telefonda çalışıyor, laptopta çalışmıyor
+- `DNS_PROBE_FINISHED_NXDOMAIN`, `DNS_PROBE_FINISHED_NO_INTERNET` ya da "DNS adresi bulunamadı" hatası çıkıyor
+- `wifi.gsb.gov.tr` telefonda açılıyor, bilgisayarda açılmıyor
 
 ## Önce telefonunuzdan deneyin
 
@@ -55,7 +56,15 @@ Laptop bir cihaza paket yollamadan önce ARP protokolü ile onun MAC adresini so
 
 Sadece bu ağ için rastgele MAC adresi açınca gateway cevap verdi ve giriş sayfası açıldı. Ayar kapalıyken tekrar denedim, sayfa yine açılmadı. Ayarı açınca yine düzeldi. Gateway'in eski adrese neden cevap vermediğini bilmiyorum, çünkü bunu sadece ağı yönetenler görebilir.
 
+## Rastgele donanım adresleri açık mı olmalı, kapalı mı?
+
+İnternetteki bazı rehberler GSBWIFI için bu ayarı kapatmanızı söylüyor. Benim laptopumda ise sayfa ayar kapalıyken açılmadı, ayarı açınca açıldı. Bu yüzden önce ayarın şu an açık mı kapalı mı olduğuna bakın. Sonra ayarı değiştirin, ağdan çıkıp yeniden bağlanın ve sayfayı tekrar deneyin. Bir şey değişmezse ayarı eski haline getirin.
+
 ## Sık sorulan sorular
+
+### wifi.gsb.gov.tr neden DNS hatası veriyor?
+
+Laptopunuz yurdun DNS sunucusundan cevap alamadığı için bu hatayı görürsünüz. DNS ayarı elle değiştirilmiş olabilir, bir VPN açık kalmış olabilir ya da benim laptopumdaki gibi laptop gateway'e hiç ulaşamıyor olabilir. DNS ayarını otomatiğe alın, Komut İstemi'ni açıp `ipconfig /flushdns` yazın ve sayfayı tekrar deneyin. Hata devam ederse rastgele donanım adresleri ayarını değiştirin.
 
 ### GSB WiFi giriş adresi nedir?
 

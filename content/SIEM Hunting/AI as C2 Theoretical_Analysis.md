@@ -1,8 +1,10 @@
 ---
+title: "AI as C2: Indirect Prompt Injection Threat Model and Detection"
+description: "A threat model of AI assistants used as command and control: how indirect prompt injection could carry commands through trusted AI domains, and SIEM/EDR logic to detect it."
 date: 2026-02-21
+modified: 2026-12-28
 ---
 
-# Threat Hunting: AI-as-a-C2 via Indirect Prompt Injection
 
 **Date:** 2026-02-21
 
@@ -12,7 +14,7 @@ date: 2026-02-21
 
 **Platform:** Independent Research
 
-### Flowchart
+## Flowchart
 
 ````mermaid
 flowchart LR
@@ -63,7 +65,7 @@ class ipi,alert decision
 class c2,isolate output
 ````
 
-### 1. Executive Brief
+## 1. Executive Brief
 
 **Scenario:** Proactive threat modeling and SIEM rule development focusing on the weaponization of Artificial Intelligence assistants. Adversaries are actively leveraging Indirect Prompt Injection (IPI) to force trusted LLM environments to act as Command & Control (C2) infrastructure.
 
@@ -71,7 +73,7 @@ class c2,isolate output
 
 **Business Impact:** Because the C2 traffic originates from trusted AI IP spaces (e.g., OpenAI, Google), it effectively blinds legacy firewalls and IP blacklists. This creates a highly stealthy vector for data exfiltration, bringing catastrophic financial risks and severe KVKK compliance violations regarding the unauthorized exfiltration of sensitive local data.
 
-### 2. The Investigation
+## 2. The Investigation
 
 **Trigger:** Proactive threat hunting exercise based on emerging AI-based C2 methodologies. 
 
@@ -127,7 +129,7 @@ Below is an example of an AI-generated EDR Telemetry mockup showing ``msedge.exe
 
 - Attackers are using the LLM environment itself to fetch payloads and exfiltrate data. Defense must pivot from IP-based blocking to behavioral process monitoring and network anomaly correlation.
 
-### 3. Findings & Artifacts (IOCs)
+## 3. Findings & Artifacts (IOCs)
 
 *Note: As this is a behavioral threat model, IOCs are pattern-based rather than static.*
 
@@ -138,7 +140,7 @@ Below is an example of an AI-generated EDR Telemetry mockup showing ``msedge.exe
 | **Network Anomaly**                   | Exceptionally large payload sizes on POST requests to AI API endpoints                           | Indicates potential data staging/exfiltration via CASB/Proxy logs. |
 | **Suspicious URL Pattern**            | Markdown image renders pointing to untrusted domains containing base64 parameters                | C2 Uplink / Exfiltration method.                                   |
 
-### 4. Remediation & Hardening
+## 4. Remediation & Hardening
 
 **Detection Logic:** Signature-based detection fails due to the non-deterministic nature of LLMs.
 Detection requires correlating endpoint process lineage with network proxy traffic. 
@@ -167,7 +169,7 @@ index IN (sysmon, proxy) (EventCode=3 Image="ollama.exe") OR (url="api.openai.co
 
 - Implement strict EDR behavioral rules to block web browsers and dedicated AI desktop agents from spawning command-line interpreters (`cmd.exe`, `powershell.exe`). Restrict the local file system access permissions granted to AI agents to limit the scope of potential data gathering. Ensure USOM feeds are integrated to block known malicious endpoints used in the image-rendering exfiltration stage.
 
-### 5. Reflections
+## 5. Reflections
 
 - This exercise highlighted that adversaries are constantly innovating, turning our productivity tools into attack infrastructure. 
 

@@ -1,8 +1,10 @@
 ---
+title: "Microsoft Sentinel AI Triage Agent with LangGraph and Gemini"
+description: "An AI triage agent for Microsoft Sentinel incidents: it extracts IOCs, enriches them with VirusTotal and AbuseIPDB, maps MITRE ATT&CK and waits for analyst approval. Code on GitHub."
 date: 2026-05-06
+modified: 2026-12-28
 ---
 
-# Sentinel-Native AI-Augmented Triage Agent
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-1C3C3C?style=flat-square)

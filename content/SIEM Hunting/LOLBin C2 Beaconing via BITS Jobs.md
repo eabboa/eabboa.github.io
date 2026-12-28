@@ -1,8 +1,10 @@
 ---
+title: "Hunting BITS Jobs (T1197) by User-Agent in Elastic SIEM"
+description: "A threat hunt in Kibana: use User-Agent frequency analysis to find the 0.4% of HTTP traffic that came from bitsadmin, then list the detection gaps that hid it."
 date: 2026-03-11
+modified: 2026-12-28
 ---
 
-# Threat Hunt Report: LOLBin C2 Beaconing via BITS Jobs
 
 **Date:** 2026-03-11 
 
@@ -99,17 +101,17 @@ IDS triggered on anomalous outbound HTTP from the HR subnet. Full packet capture
 
 Standard environmental traffic (Windows Update, Google, Adobe telemetry) was filtered from the `connection_logs` index to reduce noise and surface anomalies.
 
-<img width="1135" height="610" alt="Pasted image 20260301152109" src="https://github.com/user-attachments/assets/d4e3a5ad-9529-4231-8509-dff69faa9401" />
+<img width="1135" height="610" alt="Kibana connection logs after filtering out common domains" src="https://github.com/user-attachments/assets/d4e3a5ad-9529-4231-8509-dff69faa9401" />
 
 
 Frequency analysis of the `user_agent` field produced the decisive signal: `bitsadmin` appeared in 0.4% of traffic (2 log entries) against a baseline of 99.6% standard `Mozilla/5.0` variants. No administrative change request or authorized task accounted for this activity.
 
-<img width="607" height="292" alt="Ekran görüntüsü 2026-03-01 143601" src="https://github.com/user-attachments/assets/04414b74-b546-46ac-ac85-ba415713b918" />
+<img width="607" height="292" alt="Kibana user_agent field: 99.6% Mozilla/5.0 and 0.4% bitsadmin" src="https://github.com/user-attachments/assets/04414b74-b546-46ac-ac85-ba415713b918" />
 
 
 Filtering on `user_agent: bitsadmin` isolated two GET requests from `192.168.x.x` to pastebin.com/x.x.
 
-<img width="1920" height="1091" alt="Pasted image 20260301152020" src="https://github.com/user-attachments/assets/d0e024f3-323b-45aa-b322-036d0be1e639" />
+<img width="1920" height="1091" alt="Kibana showing two requests to pastebin.com" src="https://github.com/user-attachments/assets/d0e024f3-323b-45aa-b322-036d0be1e639" />
 
 ### Why This Matters
 

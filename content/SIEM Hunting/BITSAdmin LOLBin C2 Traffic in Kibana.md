@@ -1,8 +1,10 @@
 ---
+title: "ItsyBitsy Writeup (TryHackMe): BITSAdmin C2 Traffic in Kibana"
+description: "TryHackMe ItsyBitsy investigation in Kibana: find the BITSAdmin User-Agent, trace the Pastebin C2 request and turn it into a Sigma rule you can reuse."
 date: 2026-03-23
+modified: 2026-12-28
 ---
 
-### SIEM Hunting: Identifying BITSAdmin LOLBin C2 Traffic in Kibana
 
 **Date:** 2026-03-23
 
@@ -16,7 +18,7 @@ date: 2026-03-23
 
 ---
 
-### Executive Summary
+## Executive Summary
 
 During routine SOC monitoring, a suspicious C2 connection was detected originating from an HR user's workstation. Subsequent log analysis via Kibana identified that the attacker leveraged the `bitsadmin` LOLBin to bypass traditional egress controls and retrieve a malicious payload from a public file-sharing site. 
 
@@ -96,7 +98,7 @@ class I,J output
 ````
 
 ---
-### Key Artifacts & Signatures
+## Key Artifacts & Signatures
 
 | Type (IOC / Artifact)    | Value / Location            | Context & Significance                                                                      |
 | ------------------------ | --------------------------- | ------------------------------------------------------------------------------------------- |
@@ -108,7 +110,7 @@ class I,J output
 
 ---
 
-### Defense Posture Summary
+## Defense Posture Summary
 
 | Gap / Capability                         | Impact                                                                                                                    | Recommended Action / Result                                                                                                             |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -117,7 +119,7 @@ class I,J output
 
 ---
 
-### Technical Analysis
+## Technical Analysis
 
 **Trigger / Hypothesis** An alert triggered on the IDS solution indicating potential C2 communication from user Browne in the HR department. Due to resource constraints, a week's worth of HTTP connection logs were ingested into a Kibana index (`connection_logs`) to investigate the anomaly and identify the malicious payload.
 
@@ -129,13 +131,13 @@ Initial hypothesis suggested searching for specific payload file extensions (e.g
 
 ---
 
-### Open Threads & Limitations
+## Open Threads & Limitations
 - **Initial Access:** The logs provided do not contain the initial vector (e.g., phishing payload, exploited vulnerability) that allowed the attacker to invoke the BITSAdmin command on the endpoint.
 - **Post-Exploitation Scope:** Analysis is limited strictly to HTTP connection logs; endpoint execution logs (e.g., Sysmon Event ID 1) are required to determine what actions the payload performed upon execution.
 
 ---
 
-### Remediation & Hardening
+## Remediation & Hardening
 
 **Immediate Response** 
 1. Isolate endpoint `192.166.65.54` from the corporate network to prevent further C2 communication or lateral movement.

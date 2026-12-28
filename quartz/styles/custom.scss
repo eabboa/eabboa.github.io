@@ -18,3 +18,7 @@ code, pre {
   white-space: pre !important;  /* Disables word-wrapping that breaks boxes */
   overflow-x: auto;           /* Allows horizontal scrolling if the diagram is wide */
 }
+// long IOCs and log lines wrap instead of running over the sidebar
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}

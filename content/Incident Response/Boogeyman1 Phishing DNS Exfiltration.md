@@ -1,8 +1,10 @@
 ---
+title: "Boogeyman 1 Writeup (TryHackMe): LNK Phishing to DNS Exfiltration"
+description: "TryHackMe Boogeyman 1 investigation: a malicious LNK runs PowerShell, steals a KeePass database and exfiltrates it through DNS tunneling. Log analysis with jq and PCAP analysis in Wireshark."
 date: 2026-04-01
+modified: 2026-12-28
 ---
 
-### DFIR: Tracking Phishing, Local Enumeration, and DNS Tunneling Exfiltration
 
 **Date:** 2026-04-01  
 
@@ -42,7 +44,7 @@ flowchart LR
     end
 ````
 
-### Executive Summary
+## Executive Summary
 
 The analysis of a phishing incident revealed that a threat actor compromised a workstation by opening a malicious LNK file disguised as an invoice. The attacker utilized PowerShell for local enumeration and payload staging, ultimately harvesting Microsoft Sticky Notes databases and exfiltrating a KeePass password database (`protected_data.kdbx`). Data exfiltration was achieved via DNS tunneling using hex-encoded subdomains, bypassing standard outbound network filtering. 
 
@@ -50,7 +52,7 @@ The analysis of a phishing incident revealed that a threat actor compromised a w
 
 ---
 
-### Key Artifacts & Signatures
+## Key Artifacts & Signatures
 
 | Type (IOC / Artifact / Query) | Value / Location | Context & Significance |
 |-------------------------------|------------------|------------------------|
@@ -62,7 +64,7 @@ The analysis of a phishing incident revealed that a threat actor compromised a w
 
 ---
 
-### Defense Posture Summary
+## Defense Posture Summary
 
 | Gap / Capability | Impact | Recommended Action / Result |
 |------------------|--------|-----------------------------|
@@ -72,34 +74,34 @@ The analysis of a phishing incident revealed that a threat actor compromised a w
 
 ---
 
-### Technical Analysis & Narrative
+## Technical Analysis & Narrative
 
 **Trigger / Hypothesis** An investigation was initiated following the receipt of a suspicious email claiming an overdue invoice payment. The goal was to trace the execution chain, identify the attacker's actions on the endpoint, and determine the extent of data compromise.
 
 **Analytical Execution** The initial vector was an email containing an encrypted attachment, `Invoice.zip`. Extracting the archive revealed `Invoice_20230103.lnk`, which executed a base64-encoded PowerShell payload to download the next stage from `hxxp[://]files[.]bpakcaging[.]xyz/update` (T1566.001, T1059.001). 
 
-<img width="1588" height="888" alt="Pasted image 20260307142330" src="https://github.com/user-attachments/assets/83a61cf2-c3a7-4928-826f-e4c9238d0802" />
+<img width="1588" height="888" alt="PowerShell Event ID 4104 script block logs parsed with jq" src="https://github.com/user-attachments/assets/83a61cf2-c3a7-4928-826f-e4c9238d0802" />
 
 Log analysis of `powershell.json` via `jq` parsing of `ScriptBlockText` events uncovered the attacker's local enumeration activities. The threat actor downloaded `Seatbelt.exe` (`sb.exe`) for system profiling and `sq3.exe` to query local SQLite databases (T1082). Specifically, the attacker targeted `plum.sqlite` (Microsoft Sticky Notes) to extract credentials, leading them to locate `protected_data.kdbx` (T1005). To bypass standard egress filters, the attacker hex-encoded the KeePass database and exfiltrated it in chunks via `nslookup` A-record queries to `bpakcaging.xyz` (T1048.003). 
 
-<img width="1465" height="176" alt="Pasted image 20260307142541" src="https://github.com/user-attachments/assets/e6e49f76-051b-47d0-8175-6c26eb1795da" />
+<img width="1465" height="176" alt="PowerShell C2 loop calling cdn.bpakcaging.xyz with Invoke-WebRequest" src="https://github.com/user-attachments/assets/e6e49f76-051b-47d0-8175-6c26eb1795da" />
 
 PCAP analysis of HTTP and TCP streams (specifically stream 750) revealed the attacker's secondary C2 communications. Parsing the URL-encoded POST request data identified the compromised KeePass Master Password in plaintext. 
 
-<img width="1893" height="767" alt="Pasted image 20260307153528" src="https://github.com/user-attachments/assets/4825443a-5b57-46e5-8811-5e1c287fa093" />
-<img width="975" height="870" alt="Pasted image 20260307153612" src="https://github.com/user-attachments/assets/bbdaa5c4-d884-4c69-839f-c2f05fa854c7" />
+<img width="1893" height="767" alt="Wireshark HTTP stream with the attacker's encoded POST data" src="https://github.com/user-attachments/assets/4825443a-5b57-46e5-8811-5e1c287fa093" />
+<img width="975" height="870" alt="CyberChef decoding the POST data to reveal the lab's master password" src="https://github.com/user-attachments/assets/bbdaa5c4-d884-4c69-839f-c2f05fa854c7" />
 (Master password here is a dummy password for the THM lab.)
 
 **Threat Mechanics** The threat actor leveraged Protocol Conformance to evade detection during exfiltration. By converting the binary KeePass database into hex strings, the payload complied with the LDH (Letters, Digits, Hyphens) rule of RFC 1035 for DNS labels. This allowed the attacker to tunnel the data through recursive DNS resolvers via `nslookup`, a Living-off-the-Land (LotL) binary, effectively bypassing HTTP/S proxy logs and firewalls that do not inspect DNS query syntax.
 
 ---
 
-### Open Threads & Limitations
+## Open Threads & Limitations
 None — operation fully concluded. The attack chain was traced from initial access through to the exact contents of the exfiltrated data and the compromised master password.
 
 ---
 
-### Remediation & Hardening
+## Remediation & Hardening
 
 **Immediate Response**
 1. Isolate the compromised workstation from the corporate network to prevent further lateral movement or data exfiltration.

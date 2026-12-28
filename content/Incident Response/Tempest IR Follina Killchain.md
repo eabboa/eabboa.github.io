@@ -1,8 +1,10 @@
 ---
+title: "Tempest Writeup (TryHackMe): Follina to PrintSpoofer Kill Chain"
+description: "TryHackMe Tempest investigation: Follina (CVE-2022-30190), a Chisel SOCKS proxy, PrintSpoofer privilege escalation and persistence, traced through Windows event logs and PCAP."
 date: 2026-03-27
+modified: 2026-12-28
 ---
 
-### DFIR: Tracking Follina (CVE-2022-30190) Exploitation to PrintSpoofer Privilege Escalation
 
 **Date:** 2026-03-27  
 
@@ -16,14 +18,14 @@ date: 2026-03-27
 
 ---
 
-### Executive Summary
+## Executive Summary
 An investigation into a critical SOC alert revealed the compromise of a Windows endpoint via a malicious `.doc` file weaponizing the Follina vulnerability (CVE-2022-30190). The threat actor successfully established a reverse SOCKS proxy using Chisel, escalated to SYSTEM privileges using PrintSpoofer, and secured persistence by creating rogue local administrator accounts and a persistent Windows service. 
 
 **Risk Rating:** Critical. The adversary achieved full system compromise (SYSTEM privileges) and established multiple layers of persistence.
 
 ---
 
-### Key Artifacts & Signatures
+## Key Artifacts & Signatures
 
 | Type | Value / Location | Context & Significance |
 |---|---|---|
@@ -37,7 +39,7 @@ An investigation into a critical SOC alert revealed the compromise of a Windows 
 
 ---
 
-### Defense Posture Summary
+## Defense Posture Summary
 
 | Gap / Capability                        | Impact                                                                                        | Recommended Action / Result                                                                                  |
 | --------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -47,19 +49,19 @@ An investigation into a critical SOC alert revealed the compromise of a Windows 
 
 ---
 
-### Technical Analysis & Narrative
+## Technical Analysis & Narrative
 
 **Trigger / Hypothesis** The investigation originated from a critical severity SOC alert indicating a malicious document download via Chrome (`chrome.exe`), resulting in subsequent suspicious code execution.
 
 **Analytical Execution** Log analysis via EvtxECmd and Timeline Explorer confirmed the execution of `free_magicules.doc` (PID 496). Process creation events revealed the document spawned `msdt.exe` with the anomalous `IT_RebrowseForFile` parameter, confirming exploitation of CVE-2022-30190 (Follina). The exploit passed a base64-encoded PowerShell command that downloaded `update.zip` from `phishteamxyz` and unpacked `first.exe` into the Startup folder. 
 
-<img width="1627" height="452" alt="Pasted image 20260327085236" src="https://github.com/user-attachments/assets/5426b2e1-5b1c-4d84-8806-10af10808a24" />
+<img width="1627" height="452" alt="Timeline Explorer showing msdt.exe with the IT_RebrowseForFile parameter used by Follina" src="https://github.com/user-attachments/assets/5426b2e1-5b1c-4d84-8806-10af10808a24" />
 
 Upon user login, `first.exe` executed, initiating HTTP C2 communication with `resolvecyber.xyz`. PCAP analysis of the HTTP traffic revealed the adversary utilizing base64-encoded parameters in URI requests to exfiltrate command outputs. Decoded traffic exposed internal reconnaissance (`netstat -ano -p tcp`) targeting WinRM (port 5985) and the discovery of hardcoded credentials (`infernotempest`) within an administrative script (`automation.ps1`).
 
-<img width="1582" height="491" alt="Pasted image 20260327085410" src="https://github.com/user-attachments/assets/99c8bf4e-f8ef-45f2-b8d1-693ce9a86699" />
+<img width="1582" height="491" alt="Brim query listing HTTP C2 requests to resolvecyber.xyz" src="https://github.com/user-attachments/assets/99c8bf4e-f8ef-45f2-b8d1-693ce9a86699" />
 
-<img width="1732" height="1030" alt="Pasted image 20260327085421" src="https://github.com/user-attachments/assets/0e7bc347-7d09-4cba-ba32-025de89d5a9d" />
+<img width="1732" height="1030" alt="CyberChef decoding a C2 request into netstat output with port 5985 listening" src="https://github.com/user-attachments/assets/0e7bc347-7d09-4cba-ba32-025de89d5a9d" />
 
 
 To establish a stable tunnel, the adversary downloaded and executed Chisel (`ch.exe`), establishing a reverse SOCKS proxy to `167.71.199.191:8080`. Subsequently, the attacker dropped `spf.exe` (PrintSpoofer) to elevate privileges from the compromised user context to `NT AUTHORITY\SYSTEM`. Operating with SYSTEM privileges, the adversary achieved persistence by creating two local users (`shuna`, `shion`), adding them to the local Administrators group via `net.exe`, and creating an auto-starting service named `TempestUpdate2` that executes `final.exe`.
@@ -68,13 +70,13 @@ To establish a stable tunnel, the adversary downloaded and executed Chisel (`ch.
 
 ---
 
-### Open Threads & Limitations
+## Open Threads & Limitations
 
 * Initial delivery vector context (e.g., the specific phishing email or URL that led to the Chrome download) was outside the scope of the provided endpoint logs.
 
 ---
 
-### Remediation & Hardening
+## Remediation & Hardening
 
 **Immediate Response**
 1.  Isolate the compromised endpoint (`TEMPEST`) from the network to sever the Chisel SOCKS proxy connection.

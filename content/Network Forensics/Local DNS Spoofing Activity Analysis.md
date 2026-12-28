@@ -1,8 +1,10 @@
 ---
+title: "DNS Spoofing Detection in Wireshark: Finding the Rogue Response"
+description: "Detect local DNS spoofing in a PCAP with Wireshark: filters for DNS responses, matching transaction IDs, and spotting the rogue host that answered for the login portal."
 date: 2026-03-04
+modified: 2026-12-28
 ---
 
-# Network Forensics: Triage of Local DNS Spoofing Activity
 
 **Date:** 2026-03-04
 
@@ -74,7 +76,7 @@ class D1 decision
 class O1,O2,O3 output
 ````
 
-### 1. Executive Brief
+## 1. Executive Brief
 
 **Scenario:** A network packet capture (PCAP) analysis investigated anomalous DNS resolution targeting the internal corporate login portal (`corp-login.acme-corp.local`).
 
@@ -82,7 +84,7 @@ class O1,O2,O3 output
 
 **Business Impact:** DNS spoofing enables silent redirection to fraudulent infrastructure for credential harvesting. Unmitigated, this results in unauthorized network access and compromise of corporate accounts.
 
-### 2. The Investigation
+## 2. The Investigation
 
 **Trigger:** Unsolicited DNS responses and multiple responses for a single query ID originating from an unauthorized internal source IP.
 
@@ -90,7 +92,7 @@ class O1,O2,O3 output
 
 Initial triage isolated DNS response packets to identify unauthorized resolvers using the Wireshark filter `dns.flags.response==1`.
 
-<img width="1920" height="1200" alt="Pasted image 20260220133404" src="https://github.com/user-attachments/assets/4a8d5fa4-a3a3-4414-9517-943d80e950e6" />
+<img width="1920" height="1200" alt="Wireshark filter dns.flags.response==1 listing DNS responses" src="https://github.com/user-attachments/assets/4a8d5fa4-a3a3-4414-9517-943d80e950e6" />
 
 
 **Observation:** An unauthorized internal IP address generated DNS replies for the corporate login portal.
@@ -99,7 +101,7 @@ Initial triage isolated DNS response packets to identify unauthorized resolvers 
 
 Scope was narrowed to the targeted domain: `dns && dns.qry.name == "corp-login.acme-corp.local"`.
 
-<img width="1920" height="1200" alt="Pasted image 20260220133603" src="https://github.com/user-attachments/assets/be55e8bd-374e-400e-b570-c993988d70d0" />
+<img width="1920" height="1200" alt="Wireshark DNS queries and responses for corp-login.acme-corp.local" src="https://github.com/user-attachments/assets/be55e8bd-374e-400e-b570-c993988d70d0" />
 
 
 **Observation:** Victim host (`192.168.10.10`) generated legitimate DNS requests for the internal login portal. The rogue response successfully matched the victim's DNS Transaction ID (`dns.id`), a strict prerequisite for successful cache poisoning.
@@ -108,13 +110,13 @@ Scope was narrowed to the targeted domain: `dns && dns.qry.name == "corp-login.a
 
 Legitimate responses from the authorized internal domain controller/DNS server (`192.168.10.2`) were filtered out: `dns.flags.response == 1 && ip.src != 192.168.10.2 && dns.qry.name == "corp-login.acme-corp.local"`. Layer 2 analysis was conducted alongside this to verify routing manipulation.
 
-<img width="1920" height="1200" alt="Pasted image 20260220133734" src="https://github.com/user-attachments/assets/567ba226-3f51-478e-8d62-8200dfde2826" />
+<img width="1920" height="1200" alt="Wireshark showing the DNS responses that did not come from the legitimate server" src="https://github.com/user-attachments/assets/567ba226-3f51-478e-8d62-8200dfde2826" />
 
 **Observation:** Host `192.168.10.55` masqueraded as the legitimate DNS server. Layer 2 analysis confirmed this was preceded by gratuitous ARP broadcasts from the attacker's MAC address, establishing the network intercept.
 
 **Inference:** DNS spoofing and ARP poisoning are confirmed. The rogue device (`192.168.10.55`) is intercepting victim traffic to execute a redirection attack.
 
-### 3. Findings & Artifacts (IOCs)
+## 3. Findings & Artifacts (IOCs)
 
 |**Artifact Type**|**Value**|**Context**|
 |---|---|---|
@@ -123,7 +125,7 @@ Legitimate responses from the authorized internal domain controller/DNS server (
 |**Victim IP**|`192.168.10.10`|Host receiving poisoned DNS records|
 |**Spoofed Service**|`192.168.10.2`|Authorized internal DNS server impersonated|
 
-### 4. Remediation & Hardening
+## 4. Remediation & Hardening
 
 **Immediate Containment:**
 
