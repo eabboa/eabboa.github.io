@@ -3,16 +3,22 @@ title: "Hunting BITS Jobs (T1197) by User-Agent in Elastic SIEM"
 description: "A threat hunt in Kibana: use User-Agent frequency analysis to find the 0.4% of HTTP traffic that came from bitsadmin, then list the detection gaps that hid it."
 date: 2026-03-11
 modified: 2026-12-28
+short: "Hunting BITS Jobs by User-Agent"
+source: "TryHackMe"
+tools:
+  - Kibana
+attack:
+  - T1197
+  - T1105
+  - T1071.001
+screenshot: attachments/siem-hunting/kibana-user-agent-field-99-6-mozilla-5-0.webp
 ---
 
+## Executive Summary
 
-**Date:** 2026-03-11 
+An IDS signature flagged anomalous outbound HTTP traffic originating from an HR workstation (192.168.x.x) Analysis of HTTP connection logs in Kibana confirmed the host used `bitsadmin.exe` (a native Windows binary) to retrieve a payload from `pastebin.com`. The attack bypasses perimeter defenses by abusing a trusted OS utility and a whitelisted public domain. Initial access vector remains unresolved and is flagged as an open investigative thread.
 
-**Analyst:** Enes Arda Baydaş
-
-**Platform:** Elastic SIEM (Kibana) & TryHackMe
-
-**MITRE ATT&CK:** T1197, T1105, T1071.001
+**Risk:** High. LOLBin-based C2 evades signature detection and AV. Pastebin's reputation prevents firewall blocking in most default configurations. Dwell time and lateral movement scope are unknown pending forensic triage.
 
 ````mermaid
 flowchart LR
@@ -61,14 +67,6 @@ class D1 decision
 class O1,O2,O3 output
 ````
 
----
-## Executive Summary
-
-An IDS signature flagged anomalous outbound HTTP traffic originating from an HR workstation (192.168.x.x) Analysis of HTTP connection logs in Kibana confirmed the host used `bitsadmin.exe` (a native Windows binary) to retrieve a payload from `pastebin.com`. The attack bypasses perimeter defenses by abusing a trusted OS utility and a whitelisted public domain. Initial access vector remains unresolved and is flagged as an open investigative thread.
-
-**Risk:** High. LOLBin-based C2 evades signature detection and AV. Pastebin's reputation prevents firewall blocking in most default configurations. Dwell time and lateral movement scope are unknown pending forensic triage.
-
----
 ## Findings
 
 | IOC Type          | Value                            | Context                                       |
@@ -79,7 +77,6 @@ An IDS signature flagged anomalous outbound HTTP traffic originating from an HR 
 | **User-Agent**    | `bitsadmin`                      | LOLBin abused for outbound retrieval (T1197)  |
 | **Payload**       | Extracted from Pastebin URI      | Pending sandboxed analysis                    |
 
----
 
 ## Detection Gap Summary
 
@@ -91,7 +88,7 @@ An IDS signature flagged anomalous outbound HTTP traffic originating from an HR 
 | Pastebin treated as trusted in firewall config         | Payload staging on a whitelisted domain bypassed perimeter controls | Category-based blocking + TLS inspection for cloud storage / paste services |
 | Initial access vector unknown                          | Remediation is containment only; reinfection risk unquantified      | Phishing log review, endpoint forensics, email gateway audit                |
 
----
+
 ## Detection
 
 ### Signal
@@ -101,17 +98,17 @@ IDS triggered on anomalous outbound HTTP from the HR subnet. Full packet capture
 
 Standard environmental traffic (Windows Update, Google, Adobe telemetry) was filtered from the `connection_logs` index to reduce noise and surface anomalies.
 
-<img width="1135" height="610" alt="Kibana connection logs after filtering out common domains" src="https://github.com/user-attachments/assets/d4e3a5ad-9529-4231-8509-dff69faa9401" />
+![Kibana connection logs after filtering out common domains](../attachments/siem-hunting/kibana-connection-logs-after-filtering-out-common-domains.webp)
 
 
 Frequency analysis of the `user_agent` field produced the decisive signal: `bitsadmin` appeared in 0.4% of traffic (2 log entries) against a baseline of 99.6% standard `Mozilla/5.0` variants. No administrative change request or authorized task accounted for this activity.
 
-<img width="607" height="292" alt="Kibana user_agent field: 99.6% Mozilla/5.0 and 0.4% bitsadmin" src="https://github.com/user-attachments/assets/04414b74-b546-46ac-ac85-ba415713b918" />
+![Kibana user_agent field: 99.6% Mozilla/5.0 and 0.4% bitsadmin](../attachments/siem-hunting/kibana-user-agent-field-99-6-mozilla-5-0.webp)
 
 
 Filtering on `user_agent: bitsadmin` isolated two GET requests from `192.168.x.x` to pastebin.com/x.x.
 
-<img width="1920" height="1091" alt="Kibana showing two requests to pastebin.com" src="https://github.com/user-attachments/assets/d0e024f3-323b-45aa-b322-036d0be1e639" />
+![Kibana showing two requests to pastebin.com](../attachments/siem-hunting/kibana-showing-two-requests-to-pastebin-com.webp)
 
 ### Why This Matters
 
@@ -125,7 +122,7 @@ Filtering on `user_agent: bitsadmin` isolated two GET requests from `192.168.x.x
 | Ingress Tool Transfer                     | T1105     | Remote payload fetched from external staging URI |
 | Application Layer Protocol: Web Protocols | T1071.001 | C2 communication over standard HTTP on port 80   |
 
----
+
 ## Containment & Remediation
 
 ### Immediate
@@ -134,7 +131,7 @@ Filtering on `user_agent: bitsadmin` isolated two GET requests from `192.168.x.x
 3. **Review** authentication logs for user's account across all systems for the 72-hour window preceding the alert.
 4. **Block** `pastebin.com` at the perimeter firewall and proxy until the incident is closed. Assess collateral impact on business operations before making the block permanent.
 
----
+
 ### **Note on Redacted Data**
 
 The **Source IP** and the **Pastebin URI** were redacted in this report. These represent the solutions to specific tasks on the **TryHackMe** lab.

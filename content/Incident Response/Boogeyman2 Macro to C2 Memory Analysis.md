@@ -3,19 +3,19 @@ title: "Boogeyman 2 Writeup (TryHackMe): Memory Forensics from Macro to C2"
 description: "TryHackMe Boogeyman 2 investigation: follow a malicious Word macro through wscript.exe to updater.exe, its C2 connection and the scheduled task that keeps it running. IOCs included."
 date: 2026-04-14
 modified: 2026-12-28
----
-
-
-**Date:** 2026-04-14  
-
-**Author:** Enes Arda Baydaş
-
-**Domain:** Incident Response  
- 
-**Environment:** TryHackMe (Boogeyman 2)  
-
-**MITRE ATT&CK:** Spearphishing Attachment (T1566.001), Command and Scripting Interpreter: Visual Basic (T1059.005), JavaScript (T1059.007), Obfuscated Files or Information (T1027), Scheduled Task/Job: Scheduled Task (T1053.005), Application Layer Protocol: Web Protocols (T1071.001)   
-
+short: "Boogeyman 2: Word macro to C2, from memory"
+source: "TryHackMe, Boogeyman 2"
+tools:
+  - Volatility
+  - olevba
+attack:
+  - T1566.001
+  - T1059.005
+  - T1059.007
+  - T1027
+  - T1053.005
+  - T1071.001
+screenshot: attachments/incident-response/javascript-dropper-that-downloads-update-exe-and-saves-it.webp
 ---
 
 ## Executive Summary
@@ -36,7 +36,6 @@ flowchart LR
     I -->|Executes| J{PowerShell Registry Payload}
 ```
 
----
 
 ## Key Artifacts & Signatures
 
@@ -51,7 +50,6 @@ flowchart LR
 | C2 IP Address & Port | `128.199.95.189:8080` | Active TCP connection established by `updater.exe`. |
 | Persistence Mechanism | Task: `Updater` / Reg: `HKCU\Software\Microsoft\Windows\CurrentVersion\debug` | Daily scheduled task at 09:00 running a Base64 encoded PowerShell payload from the registry. |
 
----
 
 ## Defense Posture Summary
 
@@ -61,7 +59,6 @@ flowchart LR
 | Endpoint Execution Controls | `WINWORD.EXE` successfully spawned `wscript.exe`. | Deploy Microsoft Attack Surface Reduction (ASR) rules to block Office applications from creating child processes. |
 | Network Egress Filtering | Allowed outbound C2 traffic over port 8080. | Enforce default-deny outbound firewall rules and proxy-level threat intelligence blocking for known malicious domains. |
 
----
 
 ## Technical Analysis
 
@@ -71,7 +68,7 @@ Following a suspected phishing attack against an employee (maxine.beck), a foren
 **Analytical Execution**
 Extraction of the email attachment revealed a Base64-encoded OLE2 Microsoft Office document (`Resume_WesleyTaylor.doc`). Static analysis of the decoded OLE stream utilizing `olevba` identified a malicious `AutoOpen` macro. 
 
-<img width="1898" height="790" alt="JavaScript dropper that downloads update.exe and saves it as updater.exe" src="https://github.com/user-attachments/assets/bc9c583d-8cf5-49fd-b883-ab1dfb062fdc" />
+![JavaScript dropper that downloads update.exe and saves it as updater.exe](../attachments/incident-response/javascript-dropper-that-downloads-update-exe-and-saves-it.webp)
 
 The macro leveraged `Microsoft.XMLHTTP` to download a file named `update.png` from `files.boogeymanisback.lol` and utilized `Adodb.Stream` to save it to disk as a JavaScript file (`C:\ProgramData\update.js`). It subsequently executed this script using `WScript.Shell`. Memory analysis via Volatility's `pslist` plugin confirmed this execution chain, showing `wscript.exe` (PID 4260) spawned as a child process of `WINWORD.EXE` (PID 1124).
 
@@ -103,7 +100,6 @@ schtasks /Create /F /SC DAILY /ST 09:00 /TN Updater /TR 'C:\Windows\System32\Win
 **Threat Mechanics**
 The threat actor demonstrated a sophisticated chain relying heavily on "Living off the Land" (LotL) techniques. By utilizing native Windows executables (`wscript.exe`, `schtasks.exe`, `powershell.exe`) and avoiding dropping traditional compiled malware for the final persistence stage, the attacker minimized their footprint. Storing the persistent payload encoded within the Windows Registry rather than on the filesystem (fileless malware) is a deliberate defense evasion tactic designed to bypass traditional file-based anti-virus scanning and complicate forensic recovery.
 
----
 
 ## Remediation & Hardening
 

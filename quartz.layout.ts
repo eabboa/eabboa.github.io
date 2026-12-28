@@ -4,68 +4,44 @@ import * as Component from "./quartz/components"
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [],
+  header: [Component.TopBar()],
   afterBody: [Component.RelatedPosts()],
   footer: Component.Footer({
+    email: "enesardabaydas@gmail.com",
+    message:
+      "I'm open to remote part-time work in security operations, identity and Microsoft 365.",
     links: {
-      GitHub: "https://github.com/eabboa",
       LinkedIn: "https://linkedin.com/in/enesardabaydas",
+      GitHub: "https://github.com/eabboa",
+      "RSS feed": "/index.xml",
     },
   }),
 }
 
+const isHome = (page: { fileData: { slug?: string } }) => page.fileData.slug === "index"
+
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
+    Component.ConditionalRender({ component: Component.HomeHero(), condition: isHome }),
+    Component.ConditionalRender({ component: Component.WorkList(), condition: isHome }),
     Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
+      component: Component.PageIntro(),
+      condition: (page) => !isHome(page),
     }),
-    Component.ArticleTitle(),
-    Component.ConditionalRender({
-      component: Component.LatestPost(),
-      condition: (page) => page.fileData.frontmatter?.lang !== "tr",
-    }),
-    Component.ConditionalRender({
-      component: Component.ContentMeta(),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
-    Component.TagList(),
   ],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
-      ],
+  left: [],
+  right: [
+    Component.ConditionalRender({
+      component: Component.TableOfContents(),
+      condition: (page) => !isHome(page),
     }),
-    Component.Explorer(),
   ],
-  right: [Component.DesktopOnly(Component.TableOfContents()), Component.Backlinks()],
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle()],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-      ],
-    }),
-    Component.Explorer(),
-  ],
+  beforeBody: [Component.PageIntro()],
+  left: [],
   right: [],
 }

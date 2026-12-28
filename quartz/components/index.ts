@@ -23,7 +23,10 @@ import Breadcrumbs from "./Breadcrumbs"
 import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
-import LatestPost from "./LatestPost"
+import TopBar from "./TopBar"
+import HomeHero from "./HomeHero"
+import WorkList from "./WorkList"
+import PageIntro from "./PageIntro"
 import RelatedPosts from "./RelatedPosts"
 
 export {
@@ -52,6 +55,9 @@ export {
   Comments,
   Flex,
   ConditionalRender,
-  LatestPost,
+  TopBar,
+  HomeHero,
+  WorkList,
+  PageIntro,
   RelatedPosts,
 }

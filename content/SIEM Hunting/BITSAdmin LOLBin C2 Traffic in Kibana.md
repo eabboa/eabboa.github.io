@@ -3,19 +3,16 @@ title: "ItsyBitsy Writeup (TryHackMe): BITSAdmin C2 Traffic in Kibana"
 description: "TryHackMe ItsyBitsy investigation in Kibana: find the BITSAdmin User-Agent, trace the Pastebin C2 request and turn it into a Sigma rule you can reuse."
 date: 2026-03-23
 modified: 2026-12-28
----
-
-
-**Date:** 2026-03-23
-
-**Author:** Enes Arda Baydaş
-
-**Domain:** SIEM Hunting / SOC Triage  
-
-**Environment:** TryHackMe (ItsyBitsy)  
-
-**MITRE ATT&CK:** T1197 (BITS Jobs), T1105 (Ingress Tool Transfer), T1071.001 (Application Layer Protocol: Web Protocols)  
-
+short: "BITSAdmin pulling a payload from Pastebin"
+source: "TryHackMe, ItsyBitsy"
+tools:
+  - Kibana
+  - Sigma
+attack:
+  - T1197
+  - T1105
+  - T1071.001
+screenshot: attachments/siem-hunting/kibana-showing-two-requests-to-pastebin-com.webp
 ---
 
 ## Executive Summary
@@ -25,7 +22,6 @@ During routine SOC monitoring, a suspicious C2 connection was detected originati
 **Risk Rating: High** 
 The use of native Windows binaries for C2 retrieval indicates active defense evasion and successful arbitrary code execution capabilities on the endpoint.
 
----
 
 ````mermaid
 flowchart LR
@@ -97,7 +93,7 @@ class D,F decision
 class I,J output
 ````
 
----
+
 ## Key Artifacts & Signatures
 
 | Type (IOC / Artifact)    | Value / Location            | Context & Significance                                                                      |
@@ -108,7 +104,6 @@ class I,J output
 | **Target File**          | `secret.txt`                | The file accessed on the file-sharing site, which contained the lab flag `THM{...}`.        |
 | **User-Agent Signature** | `bitsadmin` (Version `3.2`) | The network signature identifying the built-in Windows binary used to execute the download. |
 
----
 
 ## Defense Posture Summary
 
@@ -117,7 +112,6 @@ class I,J output
 | **Capability:** Centralized HTTP Logging | Ingestion of proxy/HTTP connection logs into the Kibana `connection_logs` index allowed for retrospective threat hunting. | **Result:** Enabled successful identification of the C2 channel and execution tool.                                                     |
 | **Gap:** Application Control Evasion     | Security software implicitly trusted signed Microsoft executables, allowing BITSAdmin to bypass execution policies.       | **Recommended:** Restrict BITSAdmin execution to authorized administrative accounts and block anomalous User-Agents at the proxy level. |
 
----
 
 ## Technical Analysis
 
@@ -129,13 +123,11 @@ Initial hypothesis suggested searching for specific payload file extensions (e.g
 
 **Threat Mechanics** The adversary utilized BITSAdmin (Background Intelligent Transfer Service), a legitimate, digitally signed Windows binary (LOLBin). Attackers favor BITS because it is designed to download updates asynchronously in the background, rendering its network traffic difficult to distinguish from legitimate system updates. By using built-in tools, the attacker avoids dropping custom malware to disk, effectively bypassing signature-based endpoint controls. In network telemetry, the executable does not appear directly; rather, its presence is verified via the User-Agent string it presents during HTTP communication.
 
----
 
 ## Open Threads & Limitations
 - **Initial Access:** The logs provided do not contain the initial vector (e.g., phishing payload, exploited vulnerability) that allowed the attacker to invoke the BITSAdmin command on the endpoint.
 - **Post-Exploitation Scope:** Analysis is limited strictly to HTTP connection logs; endpoint execution logs (e.g., Sysmon Event ID 1) are required to determine what actions the payload performed upon execution.
 
----
 
 ## Remediation & Hardening
 

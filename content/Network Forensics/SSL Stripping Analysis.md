@@ -3,16 +3,23 @@ title: "SSL Stripping Detection in Wireshark: PCAP Analysis"
 description: "Detect SSL stripping in Wireshark: filter TLS Client Hello packets, spot the missing handshake, and find the login sent in cleartext over HTTP. Includes HSTS and DAI hardening."
 date: 2026-03-09
 modified: 2026-12-28
+short: "SSL stripping that exposed a login"
+source: "TryHackMe, Man-in-the-Middle Detection"
+tools:
+  - Wireshark
+attack:
+  - T1557
+  - T1040
+screenshot: attachments/network-forensics/wireshark-tls-client-hello-packets-for-corp-login-acme.webp
 ---
 
+## 1. Executive Brief
 
-**Date:** 2026-03-09
+**Scenario:** Network traffic analysis identified a Man-in-the-Middle (MitM) attack targeting the local corporate authentication portal. The attacker downgraded the victim's secure connection (HTTPS) to plain text (HTTP) and captured login credentials.
 
-**Author:** Enes Arda Baydaş
+**Goal:** Triage the packet capture (PCAP), trace the protocol downgrade mechanism, and extract the exfiltrated artifacts to confirm the scope of compromise.
 
-**Category:** Network Forensics
-
-**Platform:** THM / Man-in-the-Middle detection
+**Business Impact:** Stolen corporate credentials enable unauthorized access, lateral movement, and data exfiltration. Interception of employee credentials constitutes a data breach requiring immediate KVKK incident notification and isolation to mitigate operational liabilities.
 
 ````mermaid
 flowchart LR
@@ -63,14 +70,6 @@ J --> L
 L --> M
 ````
 
-## 1. Executive Brief
-
-**Scenario:** Network traffic analysis identified a Man-in-the-Middle (MitM) attack targeting the local corporate authentication portal. The attacker downgraded the victim's secure connection (HTTPS) to plain text (HTTP) and captured login credentials.
-
-**Goal:** Triage the packet capture (PCAP), trace the protocol downgrade mechanism, and extract the exfiltrated artifacts to confirm the scope of compromise.
-
-**Business Impact:** Stolen corporate credentials enable unauthorized access, lateral movement, and data exfiltration. Interception of employee credentials constitutes a data breach requiring immediate KVKK incident notification and isolation to mitigate operational liabilities.
-
 ## 2. The Investigation
 
 **Trigger:** Investigation initiated following alerts of DNS spoofing linked to a rogue host (`192.168.10.55`) on the local subnet.
@@ -83,7 +82,7 @@ A baseline of normal TLS communications was established by filtering for standar
 
 **Wireshark Filter:** `tls.handshake.type == 1 && tls.handshake.extensions_server_name == "corp-login.acme-corp.local"`
 
-<img width="1031" height="501" alt="Wireshark TLS Client Hello packets for corp-login.acme-corp.local" src="https://github.com/user-attachments/assets/ea07ccab-6a52-49c6-9cbf-e50aff339fa7" />
+![Wireshark TLS Client Hello packets for corp-login.acme-corp.local](../attachments/network-forensics/wireshark-tls-client-hello-packets-for-corp-login-acme.webp)
 
 
 **Observation:** During the attack window, the expected TLS handshake sequence ceases between the victim and the authentication server.
@@ -94,7 +93,7 @@ To locate the stolen credentials, traffic was filtered to isolate cleartext HTTP
 
 **Wireshark Filter:** `http.request.method == "POST" && ip.addr == 192.168.10.55`
 
-<img width="1026" height="255" alt="HTTP stream with a login sent in cleartext, password redacted" src="https://github.com/user-attachments/assets/aff55f81-e5fb-4354-881d-19e1718329ec" />
+![HTTP stream with a login sent in cleartext, password redacted](../attachments/network-forensics/http-stream-with-a-login-sent-in-cleartext-password.webp)
 
 
 **Observation:** The victim endpoint transmitted an HTTP POST request containing user authentication variables in cleartext to the attacker's machine (`192.168.10.55`).

@@ -3,18 +3,16 @@ title: "ARP Spoofing in Wireshark: Two Competing MITM Attackers"
 description: "Detect ARP spoofing in Wireshark: the display filters that expose gratuitous ARP floods, and how two MAC addresses fought over the same gateway IP in one PCAP."
 date: 2026-02-20
 modified: 2026-12-28
+short: "ARP spoofing: two attackers fighting over one gateway"
+source: "TryHackMe, Man-in-the-Middle Detection"
+tools:
+  - Wireshark
+attack:
+  - T1557.002
+screenshot: attachments/network-forensics/wireshark-showing-two-mac-addresses-claiming-gateway-192-168.webp
 ---
 
-
-**Date:** 2026-02-20
-
-**Author:** Enes Arda Baydaş
-
-**Category:** Network Forensics
-
-**Lab Source:** TryHackMe (Room: Man-in-the-Middle Detection)
-
-### Key Takeaways
+## Key Takeaways
 
 - Successfully identified and isolated overlapping Adversary-in-the-Middle (AiTM) attacks within a noisy network capture.
     
@@ -38,7 +36,7 @@ This activity allows the unauthorized interception and potential manipulation of
 
 The PCAP file was initially filtered using `arp.opcode == 1` to establish a baseline of standard "who-has" requests. Subsequently, the filter was shifted to `arp.opcode == 2` to analyze "is-at" responses. This revealed a significant flood of Gratuitous ARP (GARP) messages, unsolicited replies typically used for hardware changes or failover, but highly suspicious in this volume.
 
-<img width="802" height="155" alt="Wireshark ARP filter showing 02:aa:bb:cc:00:01 claiming the gateway IP" src="https://github.com/user-attachments/assets/77058728-3bc2-427e-ad57-05d9a092331a" />
+![Wireshark ARP filter showing 02:aa:bb:cc:00:01 claiming the gateway IP](../attachments/network-forensics/wireshark-arp-filter-showing-02-aa-bb-cc-00.webp)
 
 
 - **Observation:** A single host associated with MAC address `02:aa:bb:cc:00:01` was aggressively broadcasting itself as the owner of the gateway IP address (`192.168.10.1`). 
@@ -47,7 +45,7 @@ The PCAP file was initially filtered using `arp.opcode == 1` to establish a base
 
 Further refinement of the display filter (`arp.opcode == 2 && arp.src.proto_ipv4 == 192.168.10.1`) uncovered an escalation in the attack pattern.
 
-<img width="804" height="322" alt="Wireshark showing two MAC addresses claiming gateway 192.168.10.1" src="https://github.com/user-attachments/assets/f08cbeb7-3415-48eb-899d-13c2eeb41254" />
+![Wireshark showing two MAC addresses claiming gateway 192.168.10.1](../attachments/network-forensics/wireshark-showing-two-mac-addresses-claiming-gateway-192-168.webp)
 
 
 - **Observation:** Two distinct MAC addresses (`02:aa:bb:cc:00:01` and `02:fe:fe:fe:55:55`) were observed continuously transmitting Gratuitous ARP replies, both asserting ownership of the gateway IP (`192.168.10.1`).

@@ -64,7 +64,16 @@ export default (() => {
             )}
           </>
         )}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
+        <link
+          rel="preload"
+          href={joinSegments(baseDir, "static/fonts/mona-sans-latin-wdth-normal.woff2")}
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        {fileData.hasMermaidDiagram && (
+          <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
+        )}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         <meta property="og:site_name" content={cfg.pageTitle}></meta>
@@ -96,7 +105,10 @@ export default (() => {
           </>
         )}
 
-        <link rel="icon" href={iconPath} />
+        <link rel="icon" href={joinSegments(baseDir, "static/icon.svg")} type="image/svg+xml" />
+        <link rel="icon" href={iconPath} type="image/png" sizes="180x180" />
+        <link rel="apple-touch-icon" href={iconPath} />
+        <meta name="theme-color" content={cfg.theme.colors.lightMode.light} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
         {isListingOnly ? (

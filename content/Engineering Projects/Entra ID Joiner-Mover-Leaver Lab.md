@@ -3,12 +3,18 @@ title: "Entra ID Joiner-Mover-Leaver Lab with PowerShell and Graph"
 description: "Hands-on Microsoft Entra ID lab: HR-driven joiner, mover and leaver scripts in PowerShell and Microsoft Graph, plus Conditional Access, PIM, access packages and access reviews."
 date: 2026-11-04
 modified: 2026-12-28
+short: "Entra ID joiner-mover-leaver lab"
+source: "Own tenant"
+tools:
+  - Entra ID
+  - PowerShell
+  - Microsoft Graph
+repo: https://github.com/eabboa/entra-jml-lab
+screenshot: attachments/entra-jml-lab/m6-conditional-access-policies.webp
+order: 1
 ---
 
-
-[View the repo on GitHub](https://github.com/eabboa/entra-jml-lab)
-
-A hands-on identity and access management (IAM) lab in Microsoft Entra ID (P2 trial), built in Oct–Nov 2026 as a second-year Management Information Systems student.
+A hands-on identity and access management (IAM) lab in Microsoft Entra ID (P2 trial), built in October and November 2026.
 
 The goal was simple: run a fake company's identity lifecycle the way a real IT team should. That means new hires get the right access on day one, people who change teams lose their old access, and people who leave are cut off fast. Every step is logged and backed by a screenshot.
 
@@ -23,7 +29,7 @@ flowchart LR
         MAP["config/access-map.csv<br/>department → group"]
     end
 
-    subgraph RUN["PowerShell 7 · app-only auth (certificate)"]
+    subgraph RUN["PowerShell 7 scripts"]
         V["Test-HrCsv.ps1<br/>validate before any change"]
         J["Invoke-Joiner.ps1<br/>create user · set manager · add groups"]
         M["Invoke-Mover.ps1<br/>swap groups · update attributes"]
@@ -89,16 +95,16 @@ Screenshots live in [`docs/evidence/screenshots`](https://github.com/eabboa/entr
 
 ### Selected screenshots
 
-![Joiner script re-run skips existing users](../attachments/entra-jml-lab/m4v1-idempotent-skipped.png)
+![Joiner script re-run skips existing users](../attachments/entra-jml-lab/m4v1-idempotent-skipped.webp)
 *M4: second run of the joiner script skips users that already exist.*
 
-![Conditional Access baseline policies](../attachments/entra-jml-lab/m6-conditional-access-policies.png)
+![Conditional Access baseline policies](../attachments/entra-jml-lab/m6-conditional-access-policies.webp)
 *M6: baseline Conditional Access policies.*
 
-![Eligible PIM assignment](../attachments/entra-jml-lab/m8-eligible-assignment.png)
+![Eligible PIM assignment](../attachments/entra-jml-lab/m8-eligible-assignment.webp)
 *M8: Helpdesk Administrator is eligible, not permanent.*
 
-![Separation of duties blocks a request](../attachments/entra-jml-lab/m9-sod-blocked.png)
+![Separation of duties blocks a request](../attachments/entra-jml-lab/m9-sod-blocked.webp)
 *M9: separation of duties blocks a conflicting access package request.*
 
 ## Mistakes I made and fixed

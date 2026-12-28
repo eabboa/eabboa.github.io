@@ -1,6 +1,5 @@
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
-import HeaderConstructor from "./Header"
 import BodyConstructor from "./Body"
 import { JSResourceToScriptElement, StaticResources } from "../util/resources"
 import { FullSlug, RelativeURL, joinSegments, normalizeHastElement } from "../util/path"
@@ -234,62 +233,55 @@ export function renderPage(
     beforeBody,
     pageBody: Content,
     afterBody,
-    left,
     right,
     footer: Footer,
   } = components
-  const Header = HeaderConstructor()
   const Body = BodyConstructor()
 
-  const LeftComponent = (
-    <div class="left sidebar">
-      {left.map((BodyComponent) => (
-        <BodyComponent {...componentData} />
-      ))}
-    </div>
-  )
-
-  const RightComponent = (
-    <div class="right sidebar">
-      {right.map((BodyComponent) => (
-        <BodyComponent {...componentData} />
-      ))}
-    </div>
-  )
+  const RightComponent =
+    right.length === 0 ? (
+      <></>
+    ) : (
+      <aside class="side">
+        {right.map((BodyComponent) => (
+          <BodyComponent {...componentData} />
+        ))}
+      </aside>
+    )
 
   const lang = componentData.fileData.frontmatter?.lang ?? cfg.locale?.split("-")[0] ?? "en"
   const direction = i18n(cfg.locale).direction ?? "ltr"
+  const isHome = slug === "index"
   const doc = (
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
-      <body data-slug={slug}>
+      <body data-slug={slug} data-area={slug.split("/")[0]}>
         <div id="quartz-root" class="page">
-          <Body {...componentData}>
-            {LeftComponent}
-            <div class="center">
-              <div class="page-header">
-                <Header {...componentData}>
-                  {header.map((HeaderComponent) => (
-                    <HeaderComponent {...componentData} />
-                  ))}
-                </Header>
-                <div class="popover-hint">
-                  {beforeBody.map((BodyComponent) => (
-                    <BodyComponent {...componentData} />
-                  ))}
-                </div>
+          <a class="skip" href="#content">
+            Skip to content
+          </a>
+          {header.map((HeaderComponent) => (
+            <HeaderComponent {...componentData} />
+          ))}
+          <main id="content">
+            {beforeBody.length > 0 && (
+              <div class={isHome ? "home" : "intro popover-hint"}>
+                {beforeBody.map((BodyComponent) => (
+                  <BodyComponent {...componentData} />
+                ))}
               </div>
-              <Content {...componentData} />
-              <hr />
-              <div class="page-footer">
+            )}
+            <Body {...componentData}>
+              <div class="center">
+                <Content {...componentData} />
                 {afterBody.map((BodyComponent) => (
                   <BodyComponent {...componentData} />
                 ))}
               </div>
-            </div>
-            {RightComponent}
-            <Footer {...componentData} />
-          </Body>
+              {RightComponent}
+            </Body>
+          </main>
+          <Footer {...componentData} />
         </div>
       </body>
       {pageResources.js

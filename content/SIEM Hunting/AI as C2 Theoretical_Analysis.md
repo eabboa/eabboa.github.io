@@ -3,18 +3,24 @@ title: "AI as C2: Indirect Prompt Injection Threat Model and Detection"
 description: "A threat model of AI assistants used as command and control: how indirect prompt injection could carry commands through trusted AI domains, and SIEM/EDR logic to detect it."
 date: 2026-02-21
 modified: 2026-12-28
+short: "AI assistants as command and control (threat model)"
+source: "Own research"
+tools:
+  - Splunk
+attack:
+  - T1102.002
+  - T1059
+  - T1071.001
+  - T1567
 ---
 
+## 1. Executive Brief
 
-**Date:** 2026-02-21
+**Scenario:** Proactive threat modeling and SIEM rule development focusing on the weaponization of Artificial Intelligence assistants. Adversaries are actively leveraging Indirect Prompt Injection (IPI) to force trusted LLM environments to act as Command & Control (C2) infrastructure.
 
-**Author:** Enes Arda Baydaş
+**Goal:** Map the theoretical attack lifecycle of AI-driven protocol tunneling and develop EDR/SIEM correlation logic to detect it.
 
-**Category:** SIEM-Hunting
-
-**Platform:** Independent Research
-
-## Flowchart
+**Business Impact:** Because the C2 traffic originates from trusted AI IP spaces (e.g., OpenAI, Google), it effectively blinds legacy firewalls and IP blacklists. This creates a highly stealthy vector for data exfiltration, bringing catastrophic financial risks and severe KVKK compliance violations regarding the unauthorized exfiltration of sensitive local data.
 
 ````mermaid
 flowchart LR
@@ -65,14 +71,6 @@ class ipi,alert decision
 class c2,isolate output
 ````
 
-## 1. Executive Brief
-
-**Scenario:** Proactive threat modeling and SIEM rule development focusing on the weaponization of Artificial Intelligence assistants. Adversaries are actively leveraging Indirect Prompt Injection (IPI) to force trusted LLM environments to act as Command & Control (C2) infrastructure.
-
-**Goal:** Map the theoretical attack lifecycle of AI-driven protocol tunneling and develop EDR/SIEM correlation logic to detect it.
-
-**Business Impact:** Because the C2 traffic originates from trusted AI IP spaces (e.g., OpenAI, Google), it effectively blinds legacy firewalls and IP blacklists. This creates a highly stealthy vector for data exfiltration, bringing catastrophic financial risks and severe KVKK compliance violations regarding the unauthorized exfiltration of sensitive local data.
-
 ## 2. The Investigation
 
 **Trigger:** Proactive threat hunting exercise based on emerging AI-based C2 methodologies. 
@@ -80,7 +78,7 @@ class c2,isolate output
 **Analysis:** This attack circumvents traditional signature-based IDS/IPS by tunneling traffic through standard HTTPS (Port 443) to trusted domains. 
 
 * **MITRE ATT&CK Mapping:**
-  * **T1568:** Dynamic Resolution (C2 via AI Proxy)
+  * **T1102.002:** Web Service: Bidirectional Communication (C2 via AI Proxy)
   * **T1059:** Command and Scripting Interpreter (Local Execution)
   - **T1071.001:** Application Layer Protocol (Web Protocols)
   - **T1567:** Exfiltration Over Web Service

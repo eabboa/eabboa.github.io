@@ -3,19 +3,16 @@ title: "Cobalt Strike and IcedID PCAP Analysis with Brim"
 description: "PCAP analysis of a host infected with Cobalt Strike and IcedID: Brim queries for DNS, HTTP and Suricata alerts, VirusTotal checks, C2 IP addresses and other IOCs."
 date: 2026-03-16
 modified: 2026-12-28
----
-
-
-**Date:** 2026-03-16  
-
-**Author:** Enes Arda Baydaş
-
-**Category:** Network Forensics  
-
-**Platform:** THM/Brim
-
-**MITRE ATT&CK:** T1071.001 (Application Layer Protocol), T1105 (Ingress Tool Transfer), T1204.002 (Malicious File)  
-
+short: "Cobalt Strike and IcedID on one host"
+source: "TryHackMe"
+tools:
+  - Brim
+  - VirusTotal
+attack:
+  - T1204.002
+  - T1105
+  - T1071.001
+screenshot: attachments/network-forensics/brim-suricata-alert-counts-by-destination-ip-address.webp
 ---
 
 ## Executive Summary
@@ -26,7 +23,7 @@ Network analysis revealed secondary C2 communications associated with the IcedID
 
 The business risk is **Critical** due to the establishment of redundant, multi-malware C2 channels, indicating imminent risk of lateral movement, data exfiltration, or ransomware deployment.
 
----
+
 ````mermaid
 flowchart LR
 
@@ -112,7 +109,6 @@ class N5,N9,N10 output
 | File (Name)   | `4564.exe`                                                         | CobaltStrike Payload                      |
 | File (SHA256) | `cbd2e49a46f4f9df1bbcd8eb7ba048692a3ddf0108aef42ff5381c3a3c572b0f` | IcedID Executable                         |
 
----
 
 ## Detection
 
@@ -122,21 +118,20 @@ class N5,N9,N10 output
 
 DNS query frequency analysis surfaced suspicious requests for `.top` top-level domains, specifically `hashingold[.]top` and `ouldmakeithapp[.]top`. OSINT correlation confirmed these domains are actively utilized in malicious campaigns (T1071.001). 
 
-<img width="708" height="788" alt="Brim DNS query counts with hashingold.top at the top" src="https://github.com/user-attachments/assets/2b81746b-0aef-44b2-b078-bfd5a71f3af8" />
+![Brim DNS query counts with hashingold.top at the top](../attachments/network-forensics/brim-dns-query-counts-with-hashingold-top-at-the.webp)
 
-<img width="900" height="936" alt="VirusTotal passive DNS results for the malicious domains" src="https://github.com/user-attachments/assets/a7265d64-18c0-4014-bddb-7a53d8d250c5" />
+![VirusTotal passive DNS results for the malicious domains](../attachments/network-forensics/virustotal-passive-dns-results-for-the-malicious-domains.webp)
 
 
 Pivoting to identify redundant access channels revealed the compromised host establishing secondary C2 communications with `185[.]70[.]184[.]43` and `159[.]89[.]171[.]14`. Threat intelligence integration identified a payload associated with the `159[.]89[.]171[.]14` infrastructure (`cbd2e49a...exe`) as the IcedID malware. 
 
-<img width="705" height="380" alt="Brim Suricata alert counts by destination IP address" src="https://github.com/user-attachments/assets/828276c0-e45a-4020-b124-37bc436ca8e9" />
-<img width="1283" height="1013" alt="VirusTotal relations for 159.89.171.14" src="https://github.com/user-attachments/assets/eed1e118-31c5-4df9-8f3f-19c0c1d1d61b" />
-<img width="1176" height="917" alt="VirusTotal detections for the IcedID executable hash" src="https://github.com/user-attachments/assets/c9fd6115-4683-43dc-bb43-a0bfa02e4be3" />
+![Brim Suricata alert counts by destination IP address](../attachments/network-forensics/brim-suricata-alert-counts-by-destination-ip-address.webp)
+![VirusTotal relations for 159.89.171.14](../attachments/network-forensics/virustotal-relations-for-159-89-171-14.webp)
+![VirusTotal detections for the IcedID executable hash](../attachments/network-forensics/virustotal-detections-for-the-icedid-executable-hash.webp)
 
 
 **Why This Technique Is Dangerous** CobaltStrike and IcedID hide communication within standard web traffic. Attackers switch between these tools to maintain a permanent foothold. Standard network security fails to detect this activity unless TLS inspection and strict DNS filtering are active.
 
----
 
 ## Open Threads
 
@@ -144,7 +139,6 @@ Pivoting to identify redundant access channels revealed the compromised host est
 
 * **Host-Level Execution & Lateral Movement:** Endpoint telemetry (EDR or Windows Event Logs) is required to determine what processes the CobaltStrike beacon injected into, and whether SMB (port 445) traffic observed was used for lateral movement.
 
----
 
 ## Containment & Remediation
 
@@ -157,7 +151,6 @@ Pivoting to identify redundant access channels revealed the compromised host est
 * Restrict execution of unsigned `.exe` files downloaded from external networks.
 * Implement DNS sinkholing for high-risk and newly registered Top-Level Domains (TLDs) such as `.top` and `.uno`.
 
----
 
 ## Detection Gap Summary
 

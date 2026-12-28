@@ -173,16 +173,32 @@ class DiagramPanZoom {
 }
 
 const cssVars = [
-  "--secondary",
-  "--tertiary",
-  "--gray",
   "--light",
   "--lightgray",
-  "--highlight",
-  "--dark",
+  "--gray",
   "--darkgray",
-  "--codeFont",
+  "--dark",
+  "--highlight",
+  "--bodyFont",
+  "--node-input",
+  "--node-process",
+  "--node-decision",
+  "--node-output",
 ] as const
+
+type Palette = Record<(typeof cssVars)[number], string>
+
+// The write-ups share four node classes. Give them the colours of the current theme
+// and drop one-off inline colours, so every diagram stays readable in light and dark.
+function recolour(source: string, palette: Palette): string {
+  return source
+    .replace(/^\s*style\s+\S+\s+fill:.*$/gm, "")
+    .replace(
+      /^(\s*)classDef\s+(input|process|decision|output)\s+.*$/gm,
+      (_, indent, name) =>
+        `${indent}classDef ${name} fill:${palette[`--node-${name}` as keyof Palette]},stroke:${palette["--gray"]},color:${palette["--dark"]}`,
+    )
+}
 
 let mermaidImport = undefined
 document.addEventListener("nav", async () => {
@@ -202,42 +218,60 @@ document.addEventListener("nav", async () => {
   }
 
   async function renderMermaid() {
-    // de-init any other diagrams
-    for (const node of nodes) {
-      node.removeAttribute("data-processed")
-      const oldText = textMapping.get(node)
-      if (oldText) {
-        node.innerHTML = oldText
-      }
-    }
+    const computedStyleMap = cssVars.reduce((acc, key) => {
+      acc[key] = window.getComputedStyle(document.documentElement).getPropertyValue(key)
+      return acc
+    }, {} as Palette)
 
-    const computedStyleMap = cssVars.reduce(
-      (acc, key) => {
-        acc[key] = window.getComputedStyle(document.documentElement).getPropertyValue(key)
-        return acc
-      },
-      {} as Record<(typeof cssVars)[number], string>,
-    )
-
-    const darkMode = document.documentElement.getAttribute("saved-theme") === "dark"
+    await document.fonts.ready
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: "loose",
-      theme: darkMode ? "dark" : "base",
+      theme: "base",
+      flowchart: {
+        nodeSpacing: 32,
+        rankSpacing: 40,
+        padding: 12,
+        subGraphTitleMargin: { top: 8, bottom: 18 },
+      },
       themeVariables: {
-        fontFamily: computedStyleMap["--codeFont"],
-        primaryColor: computedStyleMap["--light"],
-        primaryTextColor: computedStyleMap["--darkgray"],
-        primaryBorderColor: computedStyleMap["--tertiary"],
-        lineColor: computedStyleMap["--darkgray"],
-        secondaryColor: computedStyleMap["--secondary"],
-        tertiaryColor: computedStyleMap["--tertiary"],
-        clusterBkg: computedStyleMap["--light"],
-        edgeLabelBackground: computedStyleMap["--highlight"],
+        fontFamily: computedStyleMap["--bodyFont"],
+        fontSize: "15px",
+        primaryColor: computedStyleMap["--node-process"],
+        primaryTextColor: computedStyleMap["--dark"],
+        primaryBorderColor: computedStyleMap["--gray"],
+        lineColor: computedStyleMap["--gray"],
+        textColor: computedStyleMap["--dark"],
+        clusterBkg: computedStyleMap["--highlight"],
+        clusterBorder: computedStyleMap["--lightgray"],
+        edgeLabelBackground: computedStyleMap["--light"],
       },
     })
 
-    await mermaid.run({ nodes })
+    const draw = async (list: HTMLElement[], vertical: boolean) => {
+      for (const node of list) {
+        node.removeAttribute("data-processed")
+        let source = recolour(textMapping.get(node) ?? "", computedStyleMap)
+        if (vertical) source = source.replace(/^(\s*(?:flowchart|graph)\s+)(?:LR|RL)\b/m, "$1TB")
+        node.textContent = source
+      }
+      await mermaid.run({ nodes: list })
+    }
+
+    // a wide diagram squeezed into the text column is unreadable, so those run top to bottom
+    await draw([...nodes], false)
+    const squeezed = [...nodes].filter((node) => {
+      const svg = node.querySelector("svg")
+      return svg && svg.getBoundingClientRect().width < svg.viewBox.baseVal.width * 0.8
+    })
+    if (squeezed.length > 0) await draw(squeezed, true)
+    // still too wide: keep the text readable and let the diagram scroll sideways
+    for (const node of nodes) {
+      const svg = node.querySelector("svg")
+      if (!svg) continue
+      svg.style.minWidth = `${Math.round(svg.viewBox.baseVal.width * 0.55)}px`
+      if (node.scrollWidth > node.clientWidth) node.tabIndex = 0
+    }
   }
 
   await renderMermaid()

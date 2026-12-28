@@ -3,25 +3,17 @@ title: "Microsoft Sentinel AI Triage Agent with LangGraph and Gemini"
 description: "An AI triage agent for Microsoft Sentinel incidents: it extracts IOCs, enriches them with VirusTotal and AbuseIPDB, maps MITRE ATT&CK and waits for analyst approval. Code on GitHub."
 date: 2026-05-06
 modified: 2026-12-28
+short: "AI triage agent for Microsoft Sentinel"
+source: "Own Azure lab"
+tools:
+  - Microsoft Sentinel
+  - LangGraph
+  - Python
+  - VirusTotal
+  - AbuseIPDB
+repo: https://github.com/eabboa/sentinel-triage-agent
+order: 2
 ---
-
-
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-1C3C3C?style=flat-square)
-![Microsoft Sentinel](https://img.shields.io/badge/Microsoft_Sentinel-REST_API-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/Gemini-2.5_Flash-4285F4?style=flat-square&logo=google&logoColor=white)
-![VirusTotal](https://img.shields.io/badge/VirusTotal-API_v3-394EFF?style=flat-square)
-![AbuseIPDB](https://img.shields.io/badge/AbuseIPDB-API_v2-8B0000?style=flat-square)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-RAG-00897B?style=flat-square)
-![asyncio](https://img.shields.io/badge/asyncio-Concurrent_Execution-2C5BB4?style=flat-square)
-![aiohttp](https://img.shields.io/badge/aiohttp-Async_I/O-2C5BB4?style=flat-square)
-![Pydantic](https://img.shields.io/badge/Pydantic-Structured_Output-E92063?style=flat-square)
-![tenacity](https://img.shields.io/badge/tenacity-Retry_Engine-FF6F00?style=flat-square)
-
-**Type:** Cloud Security · Detection Engineering · AI Automation  
-**Stack:** Microsoft Sentinel · Azure · LangGraph · Google Gemini · VirusTotal · AbuseIPDB  
-**Cost:** $0 (free tier across all services)  
-**Code:** [sentinel-triage-agent](https://github.com/eabboa/sentinel-triage-agent)
 
 ## The Problem
 

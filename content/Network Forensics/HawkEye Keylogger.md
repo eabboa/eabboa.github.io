@@ -3,26 +3,16 @@ title: "HawkEye Writeup (CyberDefenders): Keylogger Exfiltration over SMTP"
 description: "CyberDefenders HawkEye PCAP analysis: how HawkEye Keylogger Reborn v9 was downloaded, which credentials it stole, and how it emailed them out over SMTP every 10 minutes."
 date: 2026-05-03
 modified: 2026-12-28
+short: "HawkEye keylogger mailing out stolen passwords"
+source: "CyberDefenders, HawkEye"
+attack:
+  - T1566
+  - T1056.001
+  - T1552.001
+  - T1071.003
+  - T1048.003
+  - T1029
 ---
-
-
-**Date:** May 3, 2026
-
-**Author:** Enes Arda Baydaş
-
-**Environment:** Network PCAP (CyberDefenders HawkEye)
-
-**Domain:** Network Forensics
-
-**MITRE ATT&CK Matrix:**
-
-- **Initial Access:** T1566 (Phishing)
-    
-- **Credential Access:** T1056.001 (Keylogging), T1552.001 (Credentials In Files)
-    
-- **Command and Control:** T1071.003 (Application Layer Protocol: Mail Protocols)
-    
-- **Exfiltration:** T1048.003 (Exfiltration Over Alternative Protocol: Unencrypted/Obfuscated), T1029 (Scheduled Transfer)
 
 ## Executive Summary
 

@@ -9,6 +9,12 @@ tags:
   - kyk-wifi
 aliases:
   - gsb-wifi
+short: "Dorm Wi-Fi repair script (in Turkish)"
+source: "Own laptop"
+summary: "A Windows tool for students whose dorm Wi-Fi login page won't open. It finds the layer where the connection breaks, tries the fixes in order and can undo most of them."
+repo: https://github.com/eabboa/gsb-wifi-onar
+screenshot: attachments/gsb-wifi/gsb-wifi-gateway-incomplete.png
+order: 4
 ---
 
 Laptopunuz GSBWIFI ağına bağlanıyor ama `wifi.gsb.gov.tr` açılmıyorsa sorun çoğu zaman şifrenizde değildir. Laptop giriş sayfasına ulaşamıyordur. Aynı sorunu kendi laptopumda yaşadım, nedenini buldum ve çözümü ücretsiz bir script'e koydum.

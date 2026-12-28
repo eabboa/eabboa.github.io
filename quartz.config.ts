@@ -1,5 +1,6 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
+import { shareCard } from "./quartz/util/shareCard"
 
 /**
  * Quartz 4 Configuration
@@ -20,34 +21,35 @@ const config: QuartzConfig = {
     ignorePatterns: ["private", "templates", ".obsidian", "**/*.py"],
     defaultDateType: "published",
     theme: {
-      fontOrigin: "googleFonts",
-      cdnCaching: true,
+      // the font files are in quartz/static/fonts, so no visitor data goes to Google
+      fontOrigin: "local",
+      cdnCaching: false,
       typography: {
-        header: "Schibsted Grotesk",
-        body: "Source Sans Pro",
-        code: "IBM Plex Mono",
+        header: "Mona Sans",
+        body: "Mona Sans",
+        code: "JetBrains Mono",
       },
       colors: {
         lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
+          light: "#ffffff",
+          lightgray: "#d8dfea",
+          gray: "#5c6b85",
+          darkgray: "#33415c",
+          dark: "#14213d",
+          secondary: "#0a56b8",
+          tertiary: "#083f87",
+          highlight: "#eef2f8",
           textHighlight: "#fff23688",
         },
         darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
+          light: "#131a2b",
+          lightgray: "#2e3a55",
+          gray: "#94a2bf",
+          darkgray: "#c8d1e3",
+          dark: "#f1f4fb",
+          secondary: "#8fbcff",
+          tertiary: "#b8d4ff",
+          highlight: "#1c2539",
           textHighlight: "#b3aa0288",
         },
       },
@@ -61,8 +63,8 @@ const config: QuartzConfig = {
       }),
       Plugin.SyntaxHighlighting({
         theme: {
-          light: "github-light",
-          dark: "github-dark",
+          light: "github-light-high-contrast",
+          dark: "github-dark-high-contrast",
         },
         keepBackground: false,
       }),
@@ -71,7 +73,7 @@ const config: QuartzConfig = {
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
-      Plugin.Latex({ renderEngine: "katex" }),
+      Plugin.ImageSize(),
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [
@@ -88,8 +90,7 @@ const config: QuartzConfig = {
       Plugin.Static(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
-      // Comment out CustomOgImages to speed up build time
-      Plugin.CustomOgImages(),
+      Plugin.CustomOgImages({ imageStructure: shareCard }),
     ],
   },
 }

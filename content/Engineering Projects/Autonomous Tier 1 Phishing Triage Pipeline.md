@@ -3,16 +3,17 @@ title: "AI Phishing Triage Agent with LangGraph, FastMCP and Splunk"
 description: "How I built a phishing triage pipeline: a LangGraph ReAct agent extracts IOCs, checks VirusTotal through a FastMCP server and logs JSON verdicts to Splunk. Setup and errors included."
 date: 2026-05-03
 modified: 2026-12-28
----
-
-
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-0.5.4+-1C3C3C?style=flat-square)
-![FastMCP](https://img.shields.io/badge/FastMCP-2.11.0+-FF6B35?style=flat-square)
-![Google Gemini](https://img.shields.io/badge/Gemini-gemini--3--flash--preview-4285F4?style=flat-square&logo=google&logoColor=white)
-![VirusTotal](https://img.shields.io/badge/VirusTotal-API%20v3-394EFF?style=flat-square)
-![Splunk](https://img.shields.io/badge/Splunk-Enterprise-000000?style=flat-square&logo=splunk&logoColor=white)
-
+short: "Phishing triage pipeline into Splunk"
+source: "Own lab"
+tools:
+  - FastMCP
+  - LangGraph
+  - Python
+  - VirusTotal
+  - Splunk
+repo: https://github.com/eabboa/phishing-triage
+screenshot: attachments/engineering-projects/splunk-dashboard-with-threat-distribution-and-recent-phishing-triage.webp
+order: 3
 ---
 
 ## Executive Summary
@@ -23,7 +24,7 @@ This project automates that workflow with a new pipeline. A LangGraph ReAct agen
 
 **Target reduction:** Tier 1 manual triage time from ~15 minutes per alert to under 60 seconds, with zero analyst involvement for clear-cut cases.
 
----
+
 ```mermaid
 graph TD
     subgraph Agent Client
@@ -49,7 +50,7 @@ graph TD
 
 ## Dashboard Preview
 
-<img width="1919" height="984" alt="Splunk dashboard with threat distribution and recent phishing triage decisions" src="https://github.com/user-attachments/assets/271aabda-ce45-47c3-aa63-124fc8de611c" />
+![Splunk dashboard with threat distribution and recent phishing triage decisions](../attachments/engineering-projects/splunk-dashboard-with-threat-distribution-and-recent-phishing-triage.webp)
 
 *Single Pane of Glass dashboard showing the Threat Distribution pie chart (malicious vs. benign verdict breakdown) and the Recent Triage Decisions queue, populated from live Splunk queries against the `phishing_triage` index.*
 
@@ -109,7 +110,6 @@ Every triage decision produces a JSON event with the following fields:
 | `threat_summary` | Agent-generated prose explanation |
 | `source_file` | Originating email filename |
 
----
 
 ## Technical Stack
 
@@ -124,7 +124,6 @@ Every triage decision produces a JSON event with the following fields:
 | Structured Logging | `python-json-logger` with custom formatter |
 | SIEM | Splunk Enterprise (local), `phishing_triage` index |
 
----
 
 ## Prerequisites
 
@@ -134,7 +133,6 @@ Every triage decision produces a JSON event with the following fields:
 - A [VirusTotal](https://www.virustotal.com) API key (free tier supported)
 - Splunk Enterprise (local install, for SIEM integration)
 
----
 
 ## Setup
 
@@ -176,7 +174,6 @@ mkdir C:\phishing-triage\archive
    - Index: `phishing_triage`
 3. Verify ingestion with: `index="phishing_triage"`
 
----
 
 ## Usage
 
@@ -233,7 +230,6 @@ Batch processing complete.
 }
 ```
 
----
 
 ## Lessons Learned
 
@@ -245,7 +241,6 @@ These are the concrete engineering problems encountered during the build, and ho
 
 **Fix:** Rename the variable to `GOOGLE_API_KEY` in `.env`. The `GEMINI_API_KEY` name is not supported by the LangChain Google GenAI integration.
 
----
 
 ### 2. `MultiServerMCPClient` async context manager removal
 
@@ -265,7 +260,6 @@ client.connections = {
 tools = await client.get_tools()
 ```
 
----
 
 ### 3. Port conflict between Splunk Web and FastMCP
 
@@ -281,7 +275,6 @@ mcp.run(transport="streamable-http", port=8001)
 url="http://localhost:8001/mcp"
 ```
 
----
 
 ### 4. Windows ACL blocking Splunk file ingestion
 
@@ -289,7 +282,6 @@ url="http://localhost:8001/mcp"
 
 **Fix:** Move the entire project to `C:\phishing-triage\`. Paths under the drive root are accessible to the `SYSTEM` user without any ACL modification. Update all hardcoded paths in `agent_client.py` and reconfigure the Splunk data input to point to the new location.
 
----
 
 ### 5. Gemini Free Tier rate limiting (HTTP 429)
 
@@ -304,7 +296,6 @@ await asyncio.sleep(5)
 
 For production deployments, replace with a paid Gemini API key and implement proper exponential backoff with jitter.
 
----
 
 ## Future Roadmap
 

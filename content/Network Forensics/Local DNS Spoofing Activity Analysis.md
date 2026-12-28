@@ -3,16 +3,22 @@ title: "DNS Spoofing Detection in Wireshark: Finding the Rogue Response"
 description: "Detect local DNS spoofing in a PCAP with Wireshark: filters for DNS responses, matching transaction IDs, and spotting the rogue host that answered for the login portal."
 date: 2026-03-04
 modified: 2026-12-28
+short: "DNS spoofing against a login portal"
+source: "TryHackMe, Man-in-the-Middle Detection"
+tools:
+  - Wireshark
+attack:
+  - T1557
+screenshot: attachments/network-forensics/wireshark-dns-queries-and-responses-for-corp-login-acme.webp
 ---
 
+## 1. Executive Brief
 
-**Date:** 2026-03-04
+**Scenario:** A network packet capture (PCAP) analysis investigated anomalous DNS resolution targeting the internal corporate login portal (`corp-login.acme-corp.local`).
 
-**Author:** Enes Arda Baydaş
+**Goal:** Isolate anomalous DNS traffic, identify the rogue responding source, and confirm active Adversary-in-the-Middle (AitM) execution.
 
-**Category:** Network Forensics
-
-**Platform:** THM / Adversary-in-the-Middle Detection
+**Business Impact:** DNS spoofing enables silent redirection to fraudulent infrastructure for credential harvesting. Unmitigated, this results in unauthorized network access and compromise of corporate accounts.
 
 ````mermaid
 flowchart LR
@@ -76,23 +82,15 @@ class D1 decision
 class O1,O2,O3 output
 ````
 
-## 1. Executive Brief
-
-**Scenario:** A network packet capture (PCAP) analysis investigated anomalous DNS resolution targeting the internal corporate login portal (`corp-login.acme-corp.local`).
-
-**Goal:** Isolate anomalous DNS traffic, identify the rogue responding source, and confirm active Adversary-in-the-Middle (AitM) execution.
-
-**Business Impact:** DNS spoofing enables silent redirection to fraudulent infrastructure for credential harvesting. Unmitigated, this results in unauthorized network access and compromise of corporate accounts.
-
 ## 2. The Investigation
 
 **Trigger:** Unsolicited DNS responses and multiple responses for a single query ID originating from an unauthorized internal source IP.
 
-**Analysis:** MITRE ATT&CK T1557 (Adversary-in-the-Middle) / T1557.001 (ARP/DNS Poisoning)
+**Analysis:** MITRE ATT&CK T1557 (Adversary-in-the-Middle)
 
 Initial triage isolated DNS response packets to identify unauthorized resolvers using the Wireshark filter `dns.flags.response==1`.
 
-<img width="1920" height="1200" alt="Wireshark filter dns.flags.response==1 listing DNS responses" src="https://github.com/user-attachments/assets/4a8d5fa4-a3a3-4414-9517-943d80e950e6" />
+![Wireshark filter dns.flags.response==1 listing DNS responses](../attachments/network-forensics/wireshark-filter-dns-flags-response-1-listing-dns-responses.webp)
 
 
 **Observation:** An unauthorized internal IP address generated DNS replies for the corporate login portal.
@@ -101,7 +99,7 @@ Initial triage isolated DNS response packets to identify unauthorized resolvers 
 
 Scope was narrowed to the targeted domain: `dns && dns.qry.name == "corp-login.acme-corp.local"`.
 
-<img width="1920" height="1200" alt="Wireshark DNS queries and responses for corp-login.acme-corp.local" src="https://github.com/user-attachments/assets/be55e8bd-374e-400e-b570-c993988d70d0" />
+![Wireshark DNS queries and responses for corp-login.acme-corp.local](../attachments/network-forensics/wireshark-dns-queries-and-responses-for-corp-login-acme.webp)
 
 
 **Observation:** Victim host (`192.168.10.10`) generated legitimate DNS requests for the internal login portal. The rogue response successfully matched the victim's DNS Transaction ID (`dns.id`), a strict prerequisite for successful cache poisoning.
@@ -110,7 +108,7 @@ Scope was narrowed to the targeted domain: `dns && dns.qry.name == "corp-login.a
 
 Legitimate responses from the authorized internal domain controller/DNS server (`192.168.10.2`) were filtered out: `dns.flags.response == 1 && ip.src != 192.168.10.2 && dns.qry.name == "corp-login.acme-corp.local"`. Layer 2 analysis was conducted alongside this to verify routing manipulation.
 
-<img width="1920" height="1200" alt="Wireshark showing the DNS responses that did not come from the legitimate server" src="https://github.com/user-attachments/assets/567ba226-3f51-478e-8d62-8200dfde2826" />
+![Wireshark showing the DNS responses that did not come from the legitimate server](../attachments/network-forensics/wireshark-showing-the-dns-responses-that-did-not-come.webp)
 
 **Observation:** Host `192.168.10.55` masqueraded as the legitimate DNS server. Layer 2 analysis confirmed this was preceded by gratuitous ARP broadcasts from the attacker's MAC address, establishing the network intercept.
 

@@ -3,25 +3,25 @@ title: "Atomic Bird Goes Purple Writeup: Atomic Red Team and Sysmon"
 description: "Atomic Red Team lab from TryHackMe: detect registry-based service creation (T1543.003), mass file changes (T1491) and fake login prompts (T1056.002) with Sysmon and Splunk SPL."
 date: 2026-04-22
 modified: 2026-12-28
+short: "Atomic Red Team: attack it, then detect it"
+source: "TryHackMe, Atomic Bird Goes Purple"
+tools:
+  - Atomic Red Team
+  - Sysmon
+  - Splunk
+attack:
+  - T1082
+  - T1056.002
+  - T1091
+  - T1552.001
+  - T1543.003
+  - T1491
+screenshot: attachments/detection-engineering/sysmon-event-id-13-in-event-viewer-showing-a.webp
 ---
 
-
-**Date:** 2026-04-22  
-
-**Author:** Enes Arda Baydaş  
-
-**Environment:** TryHackMe (Atomic Bird Goes Purple)  
-
-**Framework:** Atomic Red Team
-
-**MITRE ATT&CK:** T1082, T1056.002, T1091, T1552.001, T1543.003, T1491
-
----
-
-### Summary
+## Summary
 This engagement utilized the Atomic Red Team framework to simulate advanced persistent threat (APT) behaviors, specifically targeting execution, discovery, and persistence mechanisms. The primary objective was not to block the attack, but to validate the telemetry pipelines (Aurora EDR, Sysmon) and engineer behavioral detection logic that remains resilient against adversary tooling variations.
 
----
 
 ```mermaid
 graph LR
@@ -47,7 +47,7 @@ Instead of relying on fragile, static indicators (e.g., specific file hashes or 
 
 **Behavioral Chokepoint**: Legitimate service modifications are typically handled by services.exe, msiexec.exe, or approved configuration management agents. Modifications originating from script interpreters (PowerShell.exe, cmd.exe) or unapproved binaries are highly anomalous.
 
-<img width="1559" height="726" alt="Sysmon Event ID 13 in Event Viewer showing a registry value set under a service key" src="https://github.com/user-attachments/assets/30ca61fa-56eb-41fe-9d6f-833227de2442" />
+![Sysmon Event ID 13 in Event Viewer showing a registry value set under a service key](../attachments/detection-engineering/sysmon-event-id-13-in-event-viewer-showing-a.webp)
 
 **Example Detection Logic (Splunk SPL):**
 
@@ -86,4 +86,4 @@ Tuning Note: The threshold of > 50 per minute per process is a starting hypothes
 
 **Remediation Recommendation**: Implement UI/Window title monitoring within the EDR if supported, or engineer rules looking for PowerShell/Command Prompt executions containing parameters related to drawing forms (e.g., System.Windows.Forms).
 
-<img width="1827" height="906" alt="Atomic Red Team PowerShell output next to a simulated credential prompt" src="https://github.com/user-attachments/assets/8332c8b5-31cd-45cf-88d6-acdb37d13c90" />
+![Atomic Red Team PowerShell output next to a simulated credential prompt](../attachments/detection-engineering/atomic-red-team-powershell-output-next-to-a-simulated.webp)
