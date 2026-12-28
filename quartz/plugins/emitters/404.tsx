@@ -27,7 +27,7 @@ export const NotFoundPage: QuartzEmitterPlugin = () => {
     getQuartzComponents() {
       return [Head, Body, pageBody, Footer]
     },
-    async *emit(ctx, _content, resources) {
+    async *emit(ctx, content, resources) {
       const cfg = ctx.cfg.configuration
       const slug = "404" as FullSlug
 
@@ -48,7 +48,8 @@ export const NotFoundPage: QuartzEmitterPlugin = () => {
         cfg,
         children: [],
         tree,
-        allFiles: [],
+        // the card on the left reads its text from the home page
+        allFiles: content.map((c) => c[1].data),
       }
 
       yield write({
