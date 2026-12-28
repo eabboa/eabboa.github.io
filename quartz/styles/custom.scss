@@ -334,25 +334,18 @@ body[data-slug="index"] article {
     margin: 0 0 0.7rem;
     font-size: 1.375rem;
   }
-  // the text stands in one block, like everything under it
   p {
     margin: 0;
-    padding: 0.95rem 1.1rem 0;
+    padding: 1rem 1.2rem;
     background: $raised;
-    border: solid #333338;
-    border-width: 1px 1px 0;
-    border-radius: 12px 12px 0 0;
+    border: 1px solid #333338;
+    border-radius: 12px;
     color: var(--dark);
     font-size: 1.0625rem;
-    line-height: 1.5;
-    text-wrap: wrap;
-  }
-  p:last-child {
-    padding: 0.35rem 1.1rem 0.95rem;
-    border-width: 0 1px 1px;
-    border-radius: 0 0 12px 12px;
-    color: #c9c7c1;
-    font-size: 1rem;
+    line-height: 1.55;
+    & + p {
+      margin-top: 0.75rem;
+    }
   }
 }
 .overview {
@@ -920,11 +913,9 @@ body[data-slug="index"] .panel > footer {
         font-size: 1.25rem;
       }
       p {
-        padding-top: 0.55rem;
+        padding: 0.6rem 0.9rem;
         font-size: 1rem;
-      }
-      p:last-child {
-        padding-block: 0.15rem 0.55rem;
+        line-height: 1.5;
       }
     }
     .overview {
@@ -958,11 +949,8 @@ body[data-slug="index"] .panel > footer {
         font-size: 1.125rem;
       }
       p {
-        padding-top: 0.35rem;
+        padding-block: 0.4rem;
         line-height: 1.4;
-      }
-      p:last-child {
-        padding-block: 0 0.35rem;
       }
     }
     .newest p {

@@ -21,6 +21,4 @@ credentials:
 
 ## About
 
-I trace attacks through logs, packet captures and memory images, and I automate identity and alert triage on Microsoft Entra ID and Sentinel.
-
-I study Management Information Systems at Marmara University and spend spring 2027 at Fontys in Eindhoven.
+I trace attacks through logs, packet captures and memory images, and I automate account changes and alert triage on Microsoft Entra ID and Sentinel. I also study Management Information Systems at Marmara University in Istanbul, and I'll spend spring 2027 at Fontys in Eindhoven.
