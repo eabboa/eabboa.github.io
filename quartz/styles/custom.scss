@@ -20,5 +20,6 @@ code, pre {
 }
 // long IOCs and log lines wrap instead of running over the sidebar
 :not(pre) > code {
+  white-space: pre-wrap !important;
   overflow-wrap: anywhere;
 }
