@@ -6,19 +6,26 @@ import {
   areaLabel,
   areaOf,
   investigationsIn,
-  isoDay,
   list,
   projectsIn,
-  published,
-  readableDay,
   shortTitle,
   text,
 } from "../util/records"
 
-const SHOWN = 6
+const SHOWN = 4
+
+// Line icons for the projects, picked with `icon` in the frontmatter
+const icons: Record<string, string> = {
+  person:
+    "M15.5 20v-1.5a4 4 0 0 0-4-4h-4a4 4 0 0 0-4 4V20M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M16 10.5l2 2 3.5-3.5",
+  shield: "M12 21s7.5-3 7.5-9.5V5.5L12 3 4.5 5.5V11.5C4.5 18 12 21 12 21ZM8.8 11.8l2.3 2.3 4.2-4.3",
+  mail: "M3.5 5.5h17v13h-17ZM3.5 7l8.5 6.5L20.5 7",
+  wifi: "M2.5 9.5a14 14 0 0 1 19 0M6 13.2a9 9 0 0 1 12 0M9.3 16.7a4.2 4.2 0 0 1 5.4 0M12 20h.01",
+  code: "M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5",
+}
 
 // Under the About text: projects, certificates and the newest write-ups, all on one screen.
-// Certificates come from content/index.md as "Name | what it is | month and year | link"
+// Certificates come from content/index.md as "Name | what it is | from whom and when | link"
 export default (() => {
   const HomeWork: QuartzComponent = ({ allFiles, fileData }: QuartzComponentProps) => {
     const slug = fileData.slug!
@@ -33,8 +40,13 @@ export default (() => {
             {projectsIn(allFiles).map((file) => (
               <li>
                 <a href={resolveRelative(slug, file.slug!)}>
-                  <b>{shortTitle(file)}</b>
-                  <span>{text(file, "summary") ?? text(file, "result")}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={icons[text(file, "icon") ?? "code"] ?? icons.code} />
+                  </svg>
+                  <div>
+                    <b>{shortTitle(file)}</b>
+                    <span>{text(file, "summary") ?? text(file, "result")}</span>
+                  </div>
                 </a>
               </li>
             ))}
@@ -48,10 +60,9 @@ export default (() => {
               const [name, what, date, link] = line.split("|").map((part) => part.trim())
               const inside = (
                 <>
-                  <b>
-                    {name} <i>{date}</i>
-                  </b>
+                  <b>{name}</b>
                   <span>{what}</span>
+                  <small>{date}</small>
                 </>
               )
               return (
@@ -75,14 +86,13 @@ export default (() => {
           </h2>
           <ul>
             {writeUps.slice(0, SHOWN).map((file) => {
-              const date = published(file)
+              const area = areaOf(file.slug!)
               return (
                 <li>
                   <a href={resolveRelative(slug, file.slug!)}>
                     <b>{shortTitle(file)}</b>
-                    <span>
-                      {areaLabel(areaOf(file.slug!))},{" "}
-                      <time datetime={isoDay(date)}>{readableDay(date)}</time>
+                    <span class="area" data-area={area}>
+                      {areaLabel(area)}
                     </span>
                   </a>
                 </li>

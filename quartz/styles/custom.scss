@@ -330,30 +330,38 @@ b {
   }
 }
 
-// Home page: About, projects, certificates and write-ups on one screen
+// Home page: About, projects, certificates and write-ups on one screen, each in its own blocks
 body[data-slug="index"] article {
   // About starts on the line of the tabs
   margin-top: -1.9rem;
   h2 {
-    width: fit-content;
-    margin: 0 0 0.6rem;
+    display: none;
   }
   p {
     margin: 0;
-    max-width: 52rem;
+    max-width: 50rem;
+    &:first-of-type {
+      padding-top: 2.6rem;
+      color: var(--dark);
+      font-size: 1.375rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.008em;
+    }
+    & + p {
+      max-width: none;
+      margin-top: 0.6rem;
+      font-size: 1.0625rem;
+    }
   }
-}
-body[data-slug="index"] article h2,
-.overview h2 {
-  font-size: 1.375rem;
 }
 .overview {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 1.5rem 2.75rem;
-  margin-top: 1.5rem;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
   h2 {
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.7rem;
+    font-size: 1.375rem;
     a {
       color: inherit;
       text-decoration: none;
@@ -364,53 +372,127 @@ body[data-slug="index"] article h2,
   }
   ul {
     list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
     margin: 0;
     padding: 0;
   }
   li {
-    border-top: 1px solid $line;
-    line-height: 1.45;
+    line-height: 1.4;
+  }
+  li > * {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0.95rem 1.1rem;
+    background: $raised;
+    border: 1px solid #333338;
+    border-radius: 12px;
+    color: #c9c7c1;
+    text-decoration: none;
+  }
+  li > a:hover {
+    border-color: $amber;
+    b {
+      color: $amber;
+    }
+  }
+  b {
+    display: block;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+}
+.projects {
+  li > a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  svg {
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0.65rem;
+    border-radius: 11px;
+    background: #372c17;
+    fill: none;
+    stroke: $amber;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  div span {
+    display: block;
+    margin-top: 0.1rem;
+  }
+}
+.certificates {
+  .overview & ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   li > * {
     display: block;
-    padding: 0.42rem 0;
-    color: var(--gray);
-    text-decoration: none;
   }
-  a:hover b {
+  b {
     color: $amber;
   }
-  b,
-  li span {
+  span,
+  small {
     display: block;
   }
-  li span {
+  span {
+    color: var(--dark);
+  }
+  small {
+    color: var(--gray);
     font-size: 0.9375rem;
   }
 }
-.certificates b {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  i {
-    color: $amber;
-    font-style: normal;
-    font-weight: 500;
-  }
-}
 .newest {
-  grid-column: 1 / -1;
   position: relative;
-  ul {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 0 2.75rem;
+  li > a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+  }
+  b {
+    font-size: 1.0625rem;
   }
   p {
     position: absolute;
     top: 0.15rem;
     right: 0;
     margin: 0;
+  }
+}
+
+// One colour per area, the same on every list
+.area {
+  --tint: #f0b64a;
+  padding: 0.12rem 0.6rem;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: color-mix(in srgb, var(--tint) 82%, #fff);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  &[data-area="Network-Forensics"] {
+    --tint: #5fa8ff;
+  }
+  &[data-area="Incident-Response"] {
+    --tint: #ff7d6b;
+  }
+  &[data-area="Detection-Engineering"] {
+    --tint: #5fd39a;
+  }
+  &[data-area="Malware-Analysis"] {
+    --tint: #c792f2;
+  }
+  &[data-area="SIEM-Hunting"] {
+    --tint: #4fcfd6;
   }
 }
 
@@ -844,7 +926,7 @@ body[data-slug="index"] .panel > footer {
 }
 
 // Low laptop screens: the home page still fits without scrolling
-@media (max-height: 45rem) and (min-width: 60.01rem) {
+@media (max-height: 50rem) and (min-width: 60.01rem) {
   body[data-slug="index"] {
     .page {
       padding-block: 1rem;
@@ -853,15 +935,56 @@ body[data-slug="index"] .panel > footer {
       top: 1rem;
       padding-block: 1.25rem;
     }
-    article p {
-      line-height: 1.5;
+    article p:first-of-type {
+      padding-top: 2.1rem;
+      font-size: 1.25rem;
+    }
+    article p + p {
+      margin-top: 0.3rem;
+      font-size: 1rem;
     }
     .overview {
-      gap: 1rem 2.75rem;
+      gap: 1rem;
       margin-top: 1rem;
-      li > * {
-        padding-block: 0.27rem;
+      h2 {
+        margin-bottom: 0.4rem;
+        font-size: 1.25rem;
       }
+      ul {
+        gap: 0.55rem;
+      }
+      li > * {
+        padding: 0.55rem 0.9rem;
+      }
+      b {
+        font-size: 1.0625rem;
+      }
+    }
+  }
+}
+@media (max-height: 43rem) and (min-width: 60.01rem) {
+  body[data-slug="index"] {
+    article p:first-of-type {
+      padding-top: 1.95rem;
+      line-height: 1.3;
+    }
+    .overview {
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      ul {
+        gap: 0.45rem;
+      }
+      li > * {
+        padding-block: 0.36rem;
+      }
+      svg {
+        width: 1.4rem;
+        height: 1.4rem;
+        padding: 0.5rem;
+      }
+    }
+    .newest li > a {
+      row-gap: 0.1rem;
     }
   }
 }
@@ -971,9 +1094,15 @@ body[data-slug="index"] .panel > footer {
   body[data-slug="index"] article {
     margin-top: 1.25rem;
   }
-  .overview,
-  .newest ul {
+  body[data-slug="index"] article p:first-of-type {
+    padding-top: 0;
+    font-size: 1.25rem;
+  }
+  .overview :is(.projects, .newest) ul {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .overview .certificates ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .intro {
     padding-top: 1.5rem;

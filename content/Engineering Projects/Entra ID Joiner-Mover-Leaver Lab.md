@@ -10,12 +10,13 @@ tools:
   - PowerShell
   - Microsoft Graph
 repo: https://github.com/eabboa/entra-jml-lab
+icon: person
 order: 1
 answer:
   - 'What it does | Creates, moves and closes accounts from an HR file, with PowerShell and Microsoft Graph.'
   - 'What is around it | Conditional Access, just-in-time admin rights (PIM), access packages and access reviews.'
 result: 'Every script action goes to an audit log, and nobody can hold both payment roles.'
-summary: 'Opens, moves and closes accounts from an HR file.'
+summary: 'Opens and closes accounts from an HR file.'
 ---
 
 A hands-on identity and access management (IAM) lab in Microsoft Entra ID (P2 trial), built in October and November 2026.

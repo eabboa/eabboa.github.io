@@ -13,12 +13,14 @@ details:
   - Open to | Remote part-time work
   - Languages | Turkish, English
 credentials:
-  - SC-300 | Microsoft Identity and Access Administrator | Dec 2026 | https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/8F56F86C1E924BEE?sharingId=5E0D79BADBC8A7B9
-  - SC-200 | Microsoft Security Operations Analyst | Aug 2026 | https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/18E06B949C9473C9?sharingId=5E0D79BADBC8A7B9
-  - Security+ | CompTIA, score 810 out of 900 | Apr 2026 | https://www.credly.com/badges/81193545-fc7d-464f-98f3-d27dd681e688/linked_in_profile
-  - TryHackMe | SOC Level 1 path finished | Top 1% globally
+  - SC-300 | Identity and access | Microsoft, Dec 2026 | https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/8F56F86C1E924BEE?sharingId=5E0D79BADBC8A7B9
+  - SC-200 | Security operations | Microsoft, Aug 2026 | https://learn.microsoft.com/api/credentials/share/en-us/EnesArdaBaydas/18E06B949C9473C9?sharingId=5E0D79BADBC8A7B9
+  - Security+ | 810 out of 900 | CompTIA, Apr 2026 | https://www.credly.com/badges/81193545-fc7d-464f-98f3-d27dd681e688/linked_in_profile
+  - TryHackMe | Top 1% globally | SOC Level 1 path
 ---
 
 ## About
 
-I trace attacks through logs, packet captures and memory images, and I automate identity and alert triage on Microsoft Entra ID and Sentinel. I study Management Information Systems at Marmara University in Istanbul and spend the spring 2027 semester at Fontys in Eindhoven.
+I trace attacks through logs, packet captures and memory images, and I automate identity and alert triage on Microsoft Entra ID and Sentinel.
+
+I study Management Information Systems at Marmara University and spend spring 2027 at Fontys in Eindhoven.

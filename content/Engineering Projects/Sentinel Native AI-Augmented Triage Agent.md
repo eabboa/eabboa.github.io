@@ -12,12 +12,13 @@ tools:
   - VirusTotal
   - AbuseIPDB
 repo: https://github.com/eabboa/sentinel-triage-agent
+icon: shield
 order: 2
 answer:
   - 'What it does | Reads a new Sentinel incident, checks its indicators on VirusTotal and AbuseIPDB, and writes a verdict on the incident.'
   - 'Who decides | The analyst. Nothing is closed or isolated without approval.'
 result: 'The report is waiting on the incident before the analyst opens it.'
-summary: 'Checks new incidents and writes a verdict for the analyst.'
+summary: 'Writes a verdict on every new incident.'
 ---
 
 ## The Problem

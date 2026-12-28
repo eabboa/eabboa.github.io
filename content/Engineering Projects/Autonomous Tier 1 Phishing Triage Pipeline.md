@@ -12,12 +12,13 @@ tools:
   - VirusTotal
   - Splunk
 repo: https://github.com/eabboa/phishing-triage
+icon: mail
 order: 3
 answer:
   - 'What it does | Reads reported emails, pulls out links and file hashes, and checks them on VirusTotal.'
   - 'Where it goes | Every verdict is written to Splunk as JSON, with an ID to trace it.'
 result: 'A Splunk dashboard with every email, its verdict and the reason.'
-summary: 'Checks reported emails and sends the verdict to Splunk.'
+summary: 'Checks reported emails on VirusTotal.'
 ---
 
 ## Executive Summary
