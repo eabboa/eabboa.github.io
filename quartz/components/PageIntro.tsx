@@ -3,6 +3,7 @@ import { unescapeHTML } from "../util/escape"
 import readingTime from "reading-time"
 import { FullSlug, resolveRelative } from "../util/path"
 import {
+  WRITE_UPS,
   areaOf,
   isoDay,
   list,
@@ -46,11 +47,11 @@ export default (() => {
   const PageIntro: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
     const slug = fileData.slug! as FullSlug
     const title = fileData.frontmatter?.title
-    if (slug.endsWith("index") || slug.startsWith("tags/")) {
+    if (slug === WRITE_UPS || slug.endsWith("index") || slug.startsWith("tags/")) {
       return (
         <div class="intro">
           <h1>{title}</h1>
-          <p class="intro-text">{unescapeHTML(fileData.text ?? "")}</p>
+          {slug !== WRITE_UPS && <p class="intro-text">{unescapeHTML(fileData.text ?? "")}</p>}
         </div>
       )
     }

@@ -1,75 +1,99 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { areaLabel, areaOf, investigationsIn, list, projectsIn } from "../util/records"
-import { ProjectCards } from "./ProjectCards"
-import { RecordRows } from "./RecordList"
+import { joinSegments, resolveRelative } from "../util/path"
+import {
+  PROJECTS,
+  WRITE_UPS,
+  areaLabel,
+  areaOf,
+  investigationsIn,
+  isoDay,
+  list,
+  projectsIn,
+  published,
+  readableDay,
+  shortTitle,
+  text,
+} from "../util/records"
 
-// Projects, certificates and write-ups, in this order.
+const SHOWN = 6
+
+// Under the About text: projects, certificates and the newest write-ups, all on one screen.
 // Certificates come from content/index.md as "Name | what it is | month and year | link"
 export default (() => {
   const HomeWork: QuartzComponent = ({ allFiles, fileData }: QuartzComponentProps) => {
     const slug = fileData.slug!
     const writeUps = investigationsIn(allFiles)
-    const areas = [...new Set(writeUps.map((f) => areaOf(f.slug!)))].sort()
     return (
-      <>
-        <section id="projects">
-          <h2>Projects</h2>
-          <ProjectCards files={projectsIn(allFiles)} from={slug} />
+      <div class="overview">
+        <section class="projects" aria-labelledby="projects">
+          <h2 id="projects">
+            <a href={joinSegments(".", `${PROJECTS}/`)}>Projects</a>
+          </h2>
+          <ul>
+            {projectsIn(allFiles).map((file) => (
+              <li>
+                <a href={resolveRelative(slug, file.slug!)}>
+                  <b>{shortTitle(file)}</b>
+                  <span>{text(file, "summary") ?? text(file, "result")}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section id="certificates">
-          <h2>Certificates</h2>
-          <ul class="certificates">
+        <section class="certificates" aria-labelledby="certificates">
+          <h2 id="certificates">Certificates</h2>
+          <ul>
             {list(fileData, "credentials").map((line) => {
               const [name, what, date, link] = line.split("|").map((part) => part.trim())
               const inside = (
                 <>
                   <b>
-                    {name.split(" ").map((word, i) => (
-                      <>
-                        {i > 0 && " "}
-                        <span>{word}</span>
-                      </>
-                    ))}
+                    {name} <i>{date}</i>
                   </b>
                   <span>{what}</span>
-                  <span class="when">{link ? `${date}, verify` : date}</span>
                 </>
               )
-              return <li>{link ? <a href={link}>{inside}</a> : <div>{inside}</div>}</li>
+              return (
+                <li>
+                  {link ? (
+                    <a href={link} title={`Verify ${name}`}>
+                      {inside}
+                    </a>
+                  ) : (
+                    <div>{inside}</div>
+                  )}
+                </li>
+              )
             })}
           </ul>
         </section>
 
-        <section id="write-ups" class="write-ups">
-          <h2>Write-ups</h2>
-          <fieldset class="filter">
-            <legend>Show</legend>
-            <label>
-              <input type="radio" name="area" value="all" checked />
-              All {writeUps.length}
-            </label>
-            {areas.map((area) => (
-              <label>
-                <input type="radio" name="area" value={area} />
-                {areaLabel(area)}
-              </label>
-            ))}
-          </fieldset>
-          <style
-            dangerouslySetInnerHTML={{
-              __html: areas
-                .map(
-                  (area) =>
-                    `.write-ups:has([value="${area}"]:checked) .records li:not([data-area="${area}"])`,
-                )
-                .join(",")
-                .concat("{display:none}"),
-            }}
-          />
-          <RecordRows files={writeUps} from={slug} />
+        <section class="newest" aria-labelledby="write-ups">
+          <h2 id="write-ups">
+            <a href={joinSegments(".", WRITE_UPS)}>Write-ups</a>
+          </h2>
+          <ul>
+            {writeUps.slice(0, SHOWN).map((file) => {
+              const date = published(file)
+              return (
+                <li>
+                  <a href={resolveRelative(slug, file.slug!)}>
+                    <b>{shortTitle(file)}</b>
+                    <span>
+                      {areaLabel(areaOf(file.slug!))},{" "}
+                      <time datetime={isoDay(date)}>{readableDay(date)}</time>
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+          <p>
+            <a href={joinSegments(".", WRITE_UPS)}>All {writeUps.length} write-ups</a>
+          </p>
         </section>
-      </>
+      </div>
     )
   }
   return HomeWork

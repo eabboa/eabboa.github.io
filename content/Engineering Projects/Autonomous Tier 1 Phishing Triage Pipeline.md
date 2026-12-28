@@ -17,8 +17,7 @@ answer:
   - 'What it does | Reads reported emails, pulls out links and file hashes, and checks them on VirusTotal.'
   - 'Where it goes | Every verdict is written to Splunk as JSON, with an ID to trace it.'
 result: 'A Splunk dashboard with every email, its verdict and the reason.'
-summary: 'Reads reported emails, checks links and files on VirusTotal, and sends a verdict with the reason to Splunk.'
-cover: attachments/covers/phishing-triage.webp
+summary: 'Checks reported emails and sends the verdict to Splunk.'
 ---
 
 ## Executive Summary

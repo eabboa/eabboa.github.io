@@ -17,13 +17,7 @@ answer:
   - 'What it does | Reads a new Sentinel incident, checks its indicators on VirusTotal and AbuseIPDB, and writes a verdict on the incident.'
   - 'Who decides | The analyst. Nothing is closed or isolated without approval.'
 result: 'The report is waiting on the incident before the analyst opens it.'
-summary: 'Checks every new Sentinel incident and writes its verdict on it. An analyst has to approve before anything happens.'
-steps:
-  - 'Read the incident | alerts and users'
-  - 'Check the indicators | VirusTotal, AbuseIPDB'
-  - 'Decide | real, false or unclear'
-  - 'Write it on the incident | with a score'
-  - 'Stop | until an analyst approves'
+summary: 'Checks new incidents and writes a verdict for the analyst.'
 ---
 
 ## The Problem

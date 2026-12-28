@@ -5,4 +5,4 @@ description: "Security projects with code: a Microsoft Entra ID identity lifecyc
 modified: 2026-12-28
 ---
 
-Things I built, with the code, the setup steps and the mistakes I made along the way.
+Things I built on my own tenants and machines, with the code, the setup steps and the mistakes I made along the way.

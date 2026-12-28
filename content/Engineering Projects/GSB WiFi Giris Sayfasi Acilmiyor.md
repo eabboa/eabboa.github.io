@@ -17,8 +17,7 @@ answer:
   - 'Ne yapıyor | Bağlantının nerede koptuğunu buluyor, çözümleri sırayla deniyor ve sorun düzelince duruyor.'
   - 'Neden oluyordu | Laptop gateway''in adresini soruyordu ama gateway cevap vermiyordu.'
 result: 'Benim laptopumda sorunu rastgele donanım adresini açmak çözdü.'
-summary: 'For students whose dorm Wi-Fi login page won''t open. It finds where the connection breaks and repairs it.'
-cover: attachments/covers/gsb-wifi.webp
+summary: 'Finds why the dorm login page won''t open and repairs it.'
 ---
 
 Laptopunuz GSBWIFI ağına bağlanıyor ama `wifi.gsb.gov.tr` açılmıyorsa sorun çoğu zaman şifrenizde değildir. Laptop giriş sayfasına ulaşamıyordur. Aynı sorunu kendi laptopumda yaşadım, nedenini buldum ve çözümü ücretsiz bir script'e koydum.

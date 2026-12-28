@@ -1,12 +1,12 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { RecordRows } from "./RecordList"
-import { areaOf, recordsIn } from "../util/records"
+import { WRITE_UPS, areaOf, recordsIn } from "../util/records"
 
 // Links each write-up to up to 4 others: same folder first, then the newest ones
 export default (() => {
   const RelatedPosts: QuartzComponent = ({ allFiles, fileData }: QuartzComponentProps) => {
     const slug = fileData.slug!
-    if (slug.endsWith("index") || slug.startsWith("tags/")) return null
+    if (slug === WRITE_UPS || slug.endsWith("index") || slug.startsWith("tags/")) return null
     if (fileData.frontmatter?.lang === "tr") return null
 
     const same = (s: string) => (areaOf(s) === areaOf(slug) ? 1 : 0)

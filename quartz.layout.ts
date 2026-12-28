@@ -1,20 +1,26 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
+const isHome = (page: { fileData: { slug?: string } }) => page.fileData.slug === "index"
+
 // components shared across all pages: the card on the left, then the tabs of the panel
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [Component.ProfileCard(), Component.TopBar()],
-  afterBody: [Component.RelatedPosts()],
+  afterBody: [
+    Component.ConditionalRender({ component: Component.HomeWork(), condition: isHome }),
+    Component.ConditionalRender({
+      component: Component.WriteUps(),
+      condition: (page) => page.fileData.slug === "Write-ups",
+    }),
+    Component.RelatedPosts(),
+  ],
   footer: Component.Footer(),
 }
-
-const isHome = (page: { fileData: { slug?: string } }) => page.fileData.slug === "index"
 
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({ component: Component.HomeWork(), condition: isHome }),
     Component.ConditionalRender({
       component: Component.PageIntro(),
       condition: (page) => !isHome(page),

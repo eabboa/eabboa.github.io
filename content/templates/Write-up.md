@@ -13,13 +13,11 @@ answer:
   - "How I found it | One or two sentences."
 result: "One sentence. It also stands in the list on the home page."
 repo: https://github.com/eabboa/repository
-summary: "Only for projects: one or two sentences for the card on the home page."
-cover: attachments/covers/name.webp
+summary: "Only for projects: one short sentence for the list on the home page."
 ---
 
 ## Executive Summary
 
 Delete the lines you do not need. Only title and date are required.
 The box at the top of the page comes from `answer`, `result`, `attack`, `tools` and `source`.
-`cover` is only for projects: a readable part of a real screenshot, 960 x 540.
 For projects, a page without `order` goes to the top.

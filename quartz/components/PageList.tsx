@@ -1,7 +1,6 @@
 import { isFolderPath } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
 import { getDate } from "./Date"
-import { ProjectCards } from "./ProjectCards"
 import { RecordRows } from "./RecordList"
 import { PROJECTS, areaOf, projectsIn } from "../util/records"
 import { QuartzComponent, QuartzComponentProps } from "./types"
@@ -68,7 +67,6 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
   }
 
   const from = fileData.slug!
-  if (areaOf(from) === PROJECTS)
-    return <ProjectCards files={projectsIn(list)} from={from} level="h2" />
+  if (areaOf(from) === PROJECTS) list = projectsIn(list)
   return <RecordRows files={list} from={from} showArea={from.startsWith("tags/")} />
 }

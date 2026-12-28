@@ -8,6 +8,8 @@ export const attackVersion: string = attack.version
 const catalog = attack.techniques as unknown as Record<string, [string, number[]]>
 
 export const PROJECTS = "Engineering-Projects"
+/** The page that lists every write-up, content/Write-ups.md */
+export const WRITE_UPS = "Write-ups"
 
 /** First part of the address, e.g. "Network-Forensics". Picks the label and the filter. */
 export function areaOf(slug: string): string {
@@ -76,10 +78,13 @@ export function isoDay(date: Date | undefined): string {
   return date ? date.toISOString().slice(0, 10) : ""
 }
 
-/** Every page except the home page, folder pages and tag pages, newest first. */
+/** Every page except the home page, the list of write-ups, folder pages and tag pages, newest first. */
 export function recordsIn(allFiles: QuartzPluginData[]): QuartzPluginData[] {
   return allFiles
-    .filter((f) => f.slug && !f.slug.endsWith("index") && !f.slug.startsWith("tags/"))
+    .filter(
+      (f) =>
+        f.slug && f.slug !== WRITE_UPS && !f.slug.endsWith("index") && !f.slug.startsWith("tags/"),
+    )
     .sort((a, b) => (published(b)?.getTime() ?? 0) - (published(a)?.getTime() ?? 0))
 }
 

@@ -26,6 +26,7 @@ import ConditionalRender from "./ConditionalRender"
 import TopBar from "./TopBar"
 import ProfileCard from "./ProfileCard"
 import HomeWork from "./HomeWork"
+import WriteUps from "./WriteUps"
 import PageIntro from "./PageIntro"
 import RelatedPosts from "./RelatedPosts"
 
@@ -58,6 +59,7 @@ export {
   TopBar,
   ProfileCard,
   HomeWork,
+  WriteUps,
   PageIntro,
   RelatedPosts,
 }

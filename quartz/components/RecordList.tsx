@@ -28,7 +28,7 @@ export const RecordRows = ({
         <li data-area={area}>
           <a href={resolveRelative(from, file.slug!)}>
             <span class="record-title">{shortTitle(file)}</span>
-            <span class="record-result">{text(file, "result")}</span>
+            <span class="record-result">{text(file, "summary") ?? text(file, "result")}</span>
             <span class="record-about">
               {showArea && <span>{areaLabel(area)}</span>}
               {date && <time datetime={isoDay(date)}>{readableDay(date)}</time>}
