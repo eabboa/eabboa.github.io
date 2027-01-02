@@ -43,7 +43,7 @@ So why didn't it block? Because in this mode it reads a copy of the traffic, and
 ![The response is blocked, the OS detection probes are still allowed.](../attachments/engineering-projects/home-lab/lab-1-05-suricata-blocked.png)
 *The response is blocked, the OS detection probes are still allowed.*
 
-The firewall block logs go to Wazuh. My rule 100300 shows the attacker address, the target, the port and MITRE T1046 (Network Service Discovery).
+The firewall block logs go to Wazuh. The alert from rule 100300 shows the attacker address, the target, the port and MITRE T1046 (Network Service Discovery).
 
 ![Wazuh, rule 100300, level 6.](../attachments/engineering-projects/home-lab/lab-1-06-wazuh-alert.png)
 *Wazuh, rule 100300, level 6.*
@@ -70,7 +70,7 @@ Then I changed one character of the firewall public key in my WireGuard config. 
 ![Active, but nothing comes back.](../attachments/engineering-projects/home-lab/lab-1-17-vpn-wrong-key.png)
 *Active, but nothing comes back.*
 
-And one fault I didn't plan. Wazuh couldn't resolve packages.wazuh.com through the firewall. I traced it to DNS, ticked "Use System Nameservers" in Unbound and it worked.
+And one fault I didn't plan. Wazuh couldn't resolve packages.wazuh.com through the firewall. It was DNS. I ticked "Use System Nameservers" in Unbound and it worked.
 
 ![Could not resolve host.](../attachments/engineering-projects/home-lab/lab-1-18-dns-broken.png)
 *Could not resolve host.*
