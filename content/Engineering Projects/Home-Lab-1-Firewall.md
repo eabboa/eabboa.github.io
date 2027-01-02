@@ -1,6 +1,6 @@
 ---
 title: "Home Lab 1: Firewall, IDS/IPS, VLAN and VPN"
-description: "OPNsense home lab in VMware: Suricata IDS and IPS mode, VLAN 30 guest network, WireGuard VPN, Wazuh alerts, and what happened when I broke it."
+description: "Segmented OPNsense network: Suricata IDS vs IPS against a live scan, Wazuh SIEM with MITRE mapping, guest VLAN, WireGuard, and faults diagnosed."
 date: 2027-01-02
 short: "Firewall, IDS/IPS, VLAN and VPN lab"
 source: "Own lab"
@@ -12,16 +12,24 @@ tools:
 repo: https://github.com/eabboa/home-lab
 icon: shield
 order: 5
-summary: 'Watching versus blocking on my own firewall.'
+summary: 'I attacked, blocked and broke my own network.'
 ---
 
-So I wanted to see one thing with my own eyes. What is the difference between a firewall that watches and a firewall that blocks? I tested it in a small segmented network in VMware on my laptop.
+I built a segmented network in VMware on my laptop, then I attacked it, watched it, blocked it and broke it on purpose. The question was simple. What is the real difference between a firewall that watches and a firewall that blocks?
+
+What's in this lab:
+
+- A five-rule firewall policy with default deny and logging
+- Suricata tested in both IDS and IPS mode against a live Nmap scan
+- Firewall logs flowing into Wazuh, mapped to MITRE ATT&CK
+- An isolated guest VLAN and a WireGuard VPN
+- Faults I caused and diagnosed, plus a real DNS failure I fixed
 
 ## How it is set up
 
 The firewall is OPNsense (fw01). Behind it there is a target server on the office network (10.10.10.50), an attacker on a separate network (10.10.20.50), a guest machine on VLAN 30 and Wazuh as the SIEM (10.10.10.20). The attacker and the target are in different networks on purpose, because otherwise the traffic never goes through the firewall.
 
-The attack network has five rules, and the last one blocks everything else and logs it.
+The attack network runs on least privilege. Five rules, and the last one blocks everything else and logs it.
 
 ![The five rules on the attack interface.](../attachments/engineering-projects/home-lab/lab-1-02-attack-rules.png)
 *The five rules on the attack interface.*
@@ -43,12 +51,12 @@ So why didn't it block? Because in this mode it reads a copy of the traffic, and
 ![The response is blocked, the OS detection probes are still allowed.](../attachments/engineering-projects/home-lab/lab-1-05-suricata-blocked.png)
 *The response is blocked, the OS detection probes are still allowed.*
 
-The firewall block logs go to Wazuh. The alert from rule 100300 shows the attacker address, the target, the port and MITRE T1046 (Network Service Discovery).
+Every firewall block lands in Wazuh, and rule 100300 already had 362 hits when I checked. The alert shows the attacker address, the target, the port and MITRE T1046 (Network Service Discovery).
 
 ![Wazuh, rule 100300, level 6.](../attachments/engineering-projects/home-lab/lab-1-06-wazuh-alert.png)
 *Wazuh, rule 100300, level 6.*
 
-The guest on VLAN 30 can reach the internet over HTTPS, but it can't ping the office server. And tcpdump shows `vlan 30` on its packets. The guest uses a static address, 10.10.30.50.
+Guest isolation works. The guest on VLAN 30 reaches the internet over HTTPS, but it can't ping the office server. And tcpdump shows `vlan 30` on its packets. The guest uses a static address, 10.10.30.50.
 
 ![The 802.1Q tag on the guest packets.](../attachments/engineering-projects/home-lab/lab-1-08-vlan-30-tag.png)
 *The 802.1Q tag on the guest packets.*
@@ -58,7 +66,7 @@ For the VPN I used WireGuard. The client connects to the firewall on 10.10.10.25
 ![Handshake age 60 seconds.](../attachments/engineering-projects/home-lab/lab-1-10-vpn-handshake.png)
 *Handshake age 60 seconds.*
 
-## What I broke
+## Breaking it on purpose
 
 I moved the block rule to the top. Everything stopped, also DNS and the ping to the firewall, because the first match wins.
 
@@ -70,7 +78,7 @@ Then I changed one character of the firewall public key in my WireGuard config. 
 ![Active, but nothing comes back.](../attachments/engineering-projects/home-lab/lab-1-17-vpn-wrong-key.png)
 *Active, but nothing comes back.*
 
-And one fault I didn't plan. Wazuh couldn't resolve packages.wazuh.com through the firewall. It was DNS. I ticked "Use System Nameservers" in Unbound and it worked.
+Then a real fault showed up. Wazuh couldn't resolve packages.wazuh.com through the firewall. The root cause was DNS, and I fixed it with "Use System Nameservers" in Unbound.
 
 ![Could not resolve host.](../attachments/engineering-projects/home-lab/lab-1-18-dns-broken.png)
 *Could not resolve host.*
